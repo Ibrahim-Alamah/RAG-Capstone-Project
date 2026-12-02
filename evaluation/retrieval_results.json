@@ -1,0 +1,2094 @@
+{
+  "bm25": {
+    "mode": "bm25",
+    "total_questions": 30,
+    "hits_at_5": 30,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9833,
+    "en_recall_at_5": 1.0,
+    "ar_recall_at_5": 1.0,
+    "en_hits": "20/20",
+    "ar_hits": "10/10",
+    "details": [
+      {
+        "id": "GQ01",
+        "language": "en",
+        "question": "What command starts the FastAPI development server and at which URL is the automatic Swagger UI documentation served?",
+        "expected_doc_ids": [
+          "doc_01_first_steps"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_01_first_steps",
+          "doc_01_first_steps",
+          "doc_04_request_body",
+          "doc_01_first_steps"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ02",
+        "language": "en",
+        "question": "How does FastAPI handle path parameter ordering when you have both a fixed path like /users/me and a dynamic path /users/{user_id}?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_14_bigger_applications",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ03",
+        "language": "en",
+        "question": "How can you restrict a path parameter to predefined values using Python Enum in FastAPI?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ04",
+        "language": "en",
+        "question": "How does FastAPI interpret function parameters that are not part of the path parameters, and how are required vs optional query parameters defined?",
+        "expected_doc_ids": [
+          "doc_03_query_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_03_query_params",
+          "doc_03_query_params",
+          "doc_03_query_params",
+          "doc_03_query_params",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ05",
+        "language": "en",
+        "question": "How do you declare a request body in FastAPI using Pydantic BaseModel and combine it with path and query parameters?",
+        "expected_doc_ids": [
+          "doc_04_request_body"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_07_dependencies",
+          "doc_04_request_body",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ06",
+        "language": "en",
+        "question": "Why should you use response_model or a separate output model in FastAPI, and what happens if both return type annotation and response_model are declared?",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ07",
+        "language": "en",
+        "question": "How do you return HTTP errors with custom headers using HTTPException and install custom exception handlers in FastAPI?",
+        "expected_doc_ids": [
+          "doc_06_handling_errors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_08_dependencies_yield",
+          "doc_06_handling_errors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ08",
+        "language": "en",
+        "question": "What is Dependency Injection in FastAPI and how do you share Annotated dependencies across path operations?",
+        "expected_doc_ids": [
+          "doc_07_dependencies"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_15_background_tasks",
+          "doc_07_dependencies"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ09",
+        "language": "en",
+        "question": "How do dependencies with yield work in FastAPI for cleaning up resources like database sessions, and when does the code after yield execute?",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_19_events_lifespan",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ10",
+        "language": "en",
+        "question": "How does OAuth2PasswordBearer work in FastAPI and what does the tokenUrl parameter specify?",
+        "expected_doc_ids": [
+          "doc_09_security_intro"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_05_response_model",
+          "doc_09_security_intro",
+          "doc_09_security_intro"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ11",
+        "language": "en",
+        "question": "Which libraries does FastAPI recommend for JWT encoding/decoding and password hashing in the OAuth2 with JWT tutorial?",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ12",
+        "language": "en",
+        "question": "How do you create HTTP middleware in FastAPI and in what order do multiple middlewares execute?",
+        "expected_doc_ids": [
+          "doc_11_middleware"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_12_cors",
+          "doc_11_middleware",
+          "doc_16_testing"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ13",
+        "language": "en",
+        "question": "What defines a CORS Origin and how do you configure CORSMiddleware in FastAPI, including wildcard restrictions with allow_credentials?",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ14",
+        "language": "en",
+        "question": "How do you integrate SQL relational databases in FastAPI using SQLModel, create the engine, and manage sessions?",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ15",
+        "language": "en",
+        "question": "How do you structure bigger FastAPI applications across multiple files using APIRouter and app.include_router?",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ16",
+        "language": "en",
+        "question": "How do BackgroundTasks work in FastAPI and when should you use BackgroundTasks versus Celery?",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ17",
+        "language": "en",
+        "question": "How do you write automated tests for a FastAPI application using TestClient and pytest?",
+        "expected_doc_ids": [
+          "doc_16_testing"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_16_testing"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ18",
+        "language": "en",
+        "question": "When should you declare a FastAPI path operation with async def versus regular def, and how does FastAPI run regular def functions?",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_17_async",
+          "doc_07_dependencies",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ19",
+        "language": "en",
+        "question": "How do you create a WebSocket endpoint in FastAPI to accept connections and await/send messages?",
+        "expected_doc_ids": [
+          "doc_18_websockets"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_16_testing"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ20",
+        "language": "en",
+        "question": "How do Lifespan events work using asynccontextmanager in FastAPI, and why are startup/shutdown events deprecated?",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ21",
+        "language": "ar",
+        "question": "ما هي مفاهيم النشر الأساسية في FastAPI مثل HTTPS وعدد العمليات (Workers) وإعادة التشغيل والذاكرة؟",
+        "expected_doc_ids": [
+          "doc_20_deployment_concepts"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts",
+          "doc_09_security_intro",
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ22",
+        "language": "ar",
+        "question": "كيف تعمل التبعيات مع yield في FastAPI لتنظيف الموارد ومعالجة الأخطاء باستخدام try و finally؟",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_18_websockets"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ23",
+        "language": "ar",
+        "question": "كيف نعد CORS في FastAPI باستخدام CORSMiddleware وما هي القيود عند استخدام allow_credentials مع النجمة *؟",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ24",
+        "language": "ar",
+        "question": "ما الفرق بين التزامن (Concurrency) والتوازي (Parallelism) وكيف يتعامل FastAPI مع async def مقابل def؟",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ25",
+        "language": "ar",
+        "question": "كيف ننفذ المصادقة باستخدام OAuth2 ورموز JWT وتجزئة كلمات المرور في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ26",
+        "language": "ar",
+        "question": "كيف نقوم بترشيح البيانات الحساسة في الاستجابة باستخدام response_model في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ27",
+        "language": "ar",
+        "question": "كيف ننظم تطبيقات FastAPI الكبيرة عبر عدة ملفات باستخدام APIRouter؟",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ28",
+        "language": "ar",
+        "question": "كيف نربط FastAPI بقواعد البيانات العلائقية SQL باستخدام SQLModel؟",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ29",
+        "language": "ar",
+        "question": "كيف تعمل أحداث دورة الحياة Lifespan في FastAPI لتحميل نماذج التعلم الآلي عند بدء التشغيل وتنظيفها عند الإغلاق؟",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ30",
+        "language": "ar",
+        "question": "كيف نستخدم BackgroundTasks لتنفيذ مهام في الخلفية بعد إرجاع الاستجابة في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      }
+    ]
+  },
+  "dense": {
+    "mode": "dense",
+    "total_questions": 30,
+    "hits_at_5": 30,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.95,
+    "en_recall_at_5": 1.0,
+    "ar_recall_at_5": 1.0,
+    "en_hits": "20/20",
+    "ar_hits": "10/10",
+    "details": [
+      {
+        "id": "GQ01",
+        "language": "en",
+        "question": "What command starts the FastAPI development server and at which URL is the automatic Swagger UI documentation served?",
+        "expected_doc_ids": [
+          "doc_01_first_steps"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_01_first_steps",
+          "doc_04_request_body",
+          "doc_01_first_steps",
+          "doc_01_first_steps"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ02",
+        "language": "en",
+        "question": "How does FastAPI handle path parameter ordering when you have both a fixed path like /users/me and a dynamic path /users/{user_id}?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_03_query_params",
+          "doc_14_bigger_applications",
+          "doc_04_request_body",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ03",
+        "language": "en",
+        "question": "How can you restrict a path parameter to predefined values using Python Enum in FastAPI?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_04_request_body",
+          "doc_02_path_params"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ04",
+        "language": "en",
+        "question": "How does FastAPI interpret function parameters that are not part of the path parameters, and how are required vs optional query parameters defined?",
+        "expected_doc_ids": [
+          "doc_03_query_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_03_query_params",
+          "doc_04_request_body",
+          "doc_03_query_params",
+          "doc_04_request_body",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ05",
+        "language": "en",
+        "question": "How do you declare a request body in FastAPI using Pydantic BaseModel and combine it with path and query parameters?",
+        "expected_doc_ids": [
+          "doc_04_request_body"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ06",
+        "language": "en",
+        "question": "Why should you use response_model or a separate output model in FastAPI, and what happens if both return type annotation and response_model are declared?",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ07",
+        "language": "en",
+        "question": "How do you return HTTP errors with custom headers using HTTPException and install custom exception handlers in FastAPI?",
+        "expected_doc_ids": [
+          "doc_06_handling_errors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ08",
+        "language": "en",
+        "question": "What is Dependency Injection in FastAPI and how do you share Annotated dependencies across path operations?",
+        "expected_doc_ids": [
+          "doc_07_dependencies"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ09",
+        "language": "en",
+        "question": "How do dependencies with yield work in FastAPI for cleaning up resources like database sessions, and when does the code after yield execute?",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ10",
+        "language": "en",
+        "question": "How does OAuth2PasswordBearer work in FastAPI and what does the tokenUrl parameter specify?",
+        "expected_doc_ids": [
+          "doc_09_security_intro"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ11",
+        "language": "en",
+        "question": "Which libraries does FastAPI recommend for JWT encoding/decoding and password hashing in the OAuth2 with JWT tutorial?",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ12",
+        "language": "en",
+        "question": "How do you create HTTP middleware in FastAPI and in what order do multiple middlewares execute?",
+        "expected_doc_ids": [
+          "doc_11_middleware"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_01_first_steps",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ13",
+        "language": "en",
+        "question": "What defines a CORS Origin and how do you configure CORSMiddleware in FastAPI, including wildcard restrictions with allow_credentials?",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ14",
+        "language": "en",
+        "question": "How do you integrate SQL relational databases in FastAPI using SQLModel, create the engine, and manage sessions?",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ15",
+        "language": "en",
+        "question": "How do you structure bigger FastAPI applications across multiple files using APIRouter and app.include_router?",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ16",
+        "language": "en",
+        "question": "How do BackgroundTasks work in FastAPI and when should you use BackgroundTasks versus Celery?",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ17",
+        "language": "en",
+        "question": "How do you write automated tests for a FastAPI application using TestClient and pytest?",
+        "expected_doc_ids": [
+          "doc_16_testing"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_17_async",
+          "doc_16_testing"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ18",
+        "language": "en",
+        "question": "When should you declare a FastAPI path operation with async def versus regular def, and how does FastAPI run regular def functions?",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_07_dependencies",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ19",
+        "language": "en",
+        "question": "How do you create a WebSocket endpoint in FastAPI to accept connections and await/send messages?",
+        "expected_doc_ids": [
+          "doc_18_websockets"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ20",
+        "language": "en",
+        "question": "How do Lifespan events work using asynccontextmanager in FastAPI, and why are startup/shutdown events deprecated?",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ21",
+        "language": "ar",
+        "question": "ما هي مفاهيم النشر الأساسية في FastAPI مثل HTTPS وعدد العمليات (Workers) وإعادة التشغيل والذاكرة؟",
+        "expected_doc_ids": [
+          "doc_20_deployment_concepts"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts",
+          "doc_01_first_steps",
+          "doc_01_first_steps"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ22",
+        "language": "ar",
+        "question": "كيف تعمل التبعيات مع yield في FastAPI لتنظيف الموارد ومعالجة الأخطاء باستخدام try و finally؟",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ23",
+        "language": "ar",
+        "question": "كيف نعد CORS في FastAPI باستخدام CORSMiddleware وما هي القيود عند استخدام allow_credentials مع النجمة *؟",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ24",
+        "language": "ar",
+        "question": "ما الفرق بين التزامن (Concurrency) والتوازي (Parallelism) وكيف يتعامل FastAPI مع async def مقابل def؟",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ25",
+        "language": "ar",
+        "question": "كيف ننفذ المصادقة باستخدام OAuth2 ورموز JWT وتجزئة كلمات المرور في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_09_security_intro",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_09_security_intro",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ26",
+        "language": "ar",
+        "question": "كيف نقوم بترشيح البيانات الحساسة في الاستجابة باستخدام response_model في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ27",
+        "language": "ar",
+        "question": "كيف ننظم تطبيقات FastAPI الكبيرة عبر عدة ملفات باستخدام APIRouter؟",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ28",
+        "language": "ar",
+        "question": "كيف نربط FastAPI بقواعد البيانات العلائقية SQL باستخدام SQLModel؟",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ29",
+        "language": "ar",
+        "question": "كيف تعمل أحداث دورة الحياة Lifespan في FastAPI لتحميل نماذج التعلم الآلي عند بدء التشغيل وتنظيفها عند الإغلاق؟",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ30",
+        "language": "ar",
+        "question": "كيف نستخدم BackgroundTasks لتنفيذ مهام في الخلفية بعد إرجاع الاستجابة في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      }
+    ]
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "total_questions": 30,
+    "hits_at_5": 30,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.95,
+    "en_recall_at_5": 1.0,
+    "ar_recall_at_5": 1.0,
+    "en_hits": "20/20",
+    "ar_hits": "10/10",
+    "details": [
+      {
+        "id": "GQ01",
+        "language": "en",
+        "question": "What command starts the FastAPI development server and at which URL is the automatic Swagger UI documentation served?",
+        "expected_doc_ids": [
+          "doc_01_first_steps"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_01_first_steps",
+          "doc_04_request_body",
+          "doc_01_first_steps",
+          "doc_01_first_steps"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ02",
+        "language": "en",
+        "question": "How does FastAPI handle path parameter ordering when you have both a fixed path like /users/me and a dynamic path /users/{user_id}?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_07_dependencies",
+          "doc_14_bigger_applications",
+          "doc_03_query_params",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ03",
+        "language": "en",
+        "question": "How can you restrict a path parameter to predefined values using Python Enum in FastAPI?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ04",
+        "language": "en",
+        "question": "How does FastAPI interpret function parameters that are not part of the path parameters, and how are required vs optional query parameters defined?",
+        "expected_doc_ids": [
+          "doc_03_query_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_03_query_params",
+          "doc_04_request_body",
+          "doc_03_query_params",
+          "doc_04_request_body",
+          "doc_03_query_params"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ05",
+        "language": "en",
+        "question": "How do you declare a request body in FastAPI using Pydantic BaseModel and combine it with path and query parameters?",
+        "expected_doc_ids": [
+          "doc_04_request_body"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ06",
+        "language": "en",
+        "question": "Why should you use response_model or a separate output model in FastAPI, and what happens if both return type annotation and response_model are declared?",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ07",
+        "language": "en",
+        "question": "How do you return HTTP errors with custom headers using HTTPException and install custom exception handlers in FastAPI?",
+        "expected_doc_ids": [
+          "doc_06_handling_errors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ08",
+        "language": "en",
+        "question": "What is Dependency Injection in FastAPI and how do you share Annotated dependencies across path operations?",
+        "expected_doc_ids": [
+          "doc_07_dependencies"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ09",
+        "language": "en",
+        "question": "How do dependencies with yield work in FastAPI for cleaning up resources like database sessions, and when does the code after yield execute?",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ10",
+        "language": "en",
+        "question": "How does OAuth2PasswordBearer work in FastAPI and what does the tokenUrl parameter specify?",
+        "expected_doc_ids": [
+          "doc_09_security_intro"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ11",
+        "language": "en",
+        "question": "Which libraries does FastAPI recommend for JWT encoding/decoding and password hashing in the OAuth2 with JWT tutorial?",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ12",
+        "language": "en",
+        "question": "How do you create HTTP middleware in FastAPI and in what order do multiple middlewares execute?",
+        "expected_doc_ids": [
+          "doc_11_middleware"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_03_query_params",
+          "doc_11_middleware"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ13",
+        "language": "en",
+        "question": "What defines a CORS Origin and how do you configure CORSMiddleware in FastAPI, including wildcard restrictions with allow_credentials?",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ14",
+        "language": "en",
+        "question": "How do you integrate SQL relational databases in FastAPI using SQLModel, create the engine, and manage sessions?",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ15",
+        "language": "en",
+        "question": "How do you structure bigger FastAPI applications across multiple files using APIRouter and app.include_router?",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ16",
+        "language": "en",
+        "question": "How do BackgroundTasks work in FastAPI and when should you use BackgroundTasks versus Celery?",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ17",
+        "language": "en",
+        "question": "How do you write automated tests for a FastAPI application using TestClient and pytest?",
+        "expected_doc_ids": [
+          "doc_16_testing"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_17_async",
+          "doc_16_testing",
+          "doc_16_testing"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ18",
+        "language": "en",
+        "question": "When should you declare a FastAPI path operation with async def versus regular def, and how does FastAPI run regular def functions?",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_07_dependencies",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ19",
+        "language": "en",
+        "question": "How do you create a WebSocket endpoint in FastAPI to accept connections and await/send messages?",
+        "expected_doc_ids": [
+          "doc_18_websockets"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ20",
+        "language": "en",
+        "question": "How do Lifespan events work using asynccontextmanager in FastAPI, and why are startup/shutdown events deprecated?",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ21",
+        "language": "ar",
+        "question": "ما هي مفاهيم النشر الأساسية في FastAPI مثل HTTPS وعدد العمليات (Workers) وإعادة التشغيل والذاكرة؟",
+        "expected_doc_ids": [
+          "doc_20_deployment_concepts"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_01_first_steps",
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts",
+          "doc_01_first_steps"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ22",
+        "language": "ar",
+        "question": "كيف تعمل التبعيات مع yield في FastAPI لتنظيف الموارد ومعالجة الأخطاء باستخدام try و finally؟",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ23",
+        "language": "ar",
+        "question": "كيف نعد CORS في FastAPI باستخدام CORSMiddleware وما هي القيود عند استخدام allow_credentials مع النجمة *؟",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ24",
+        "language": "ar",
+        "question": "ما الفرق بين التزامن (Concurrency) والتوازي (Parallelism) وكيف يتعامل FastAPI مع async def مقابل def؟",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ25",
+        "language": "ar",
+        "question": "كيف ننفذ المصادقة باستخدام OAuth2 ورموز JWT وتجزئة كلمات المرور في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ26",
+        "language": "ar",
+        "question": "كيف نقوم بترشيح البيانات الحساسة في الاستجابة باستخدام response_model في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ27",
+        "language": "ar",
+        "question": "كيف ننظم تطبيقات FastAPI الكبيرة عبر عدة ملفات باستخدام APIRouter؟",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ28",
+        "language": "ar",
+        "question": "كيف نربط FastAPI بقواعد البيانات العلائقية SQL باستخدام SQLModel؟",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ29",
+        "language": "ar",
+        "question": "كيف تعمل أحداث دورة الحياة Lifespan في FastAPI لتحميل نماذج التعلم الآلي عند بدء التشغيل وتنظيفها عند الإغلاق؟",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ30",
+        "language": "ar",
+        "question": "كيف نستخدم BackgroundTasks لتنفيذ مهام في الخلفية بعد إرجاع الاستجابة في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      }
+    ]
+  },
+  "hybrid_rerank": {
+    "mode": "hybrid_rerank",
+    "total_questions": 30,
+    "hits_at_5": 30,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9833,
+    "en_recall_at_5": 1.0,
+    "ar_recall_at_5": 1.0,
+    "en_hits": "20/20",
+    "ar_hits": "10/10",
+    "details": [
+      {
+        "id": "GQ01",
+        "language": "en",
+        "question": "What command starts the FastAPI development server and at which URL is the automatic Swagger UI documentation served?",
+        "expected_doc_ids": [
+          "doc_01_first_steps"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_01_first_steps",
+          "doc_02_path_params",
+          "doc_01_first_steps",
+          "doc_04_request_body",
+          "doc_01_first_steps"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ02",
+        "language": "en",
+        "question": "How does FastAPI handle path parameter ordering when you have both a fixed path like /users/me and a dynamic path /users/{user_id}?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_07_dependencies",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ03",
+        "language": "en",
+        "question": "How can you restrict a path parameter to predefined values using Python Enum in FastAPI?",
+        "expected_doc_ids": [
+          "doc_02_path_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params",
+          "doc_02_path_params"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ04",
+        "language": "en",
+        "question": "How does FastAPI interpret function parameters that are not part of the path parameters, and how are required vs optional query parameters defined?",
+        "expected_doc_ids": [
+          "doc_03_query_params"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_04_request_body",
+          "doc_03_query_params",
+          "doc_03_query_params",
+          "doc_03_query_params",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 2
+      },
+      {
+        "id": "GQ05",
+        "language": "en",
+        "question": "How do you declare a request body in FastAPI using Pydantic BaseModel and combine it with path and query parameters?",
+        "expected_doc_ids": [
+          "doc_04_request_body"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body",
+          "doc_04_request_body"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ06",
+        "language": "en",
+        "question": "Why should you use response_model or a separate output model in FastAPI, and what happens if both return type annotation and response_model are declared?",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ07",
+        "language": "en",
+        "question": "How do you return HTTP errors with custom headers using HTTPException and install custom exception handlers in FastAPI?",
+        "expected_doc_ids": [
+          "doc_06_handling_errors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors",
+          "doc_06_handling_errors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ08",
+        "language": "en",
+        "question": "What is Dependency Injection in FastAPI and how do you share Annotated dependencies across path operations?",
+        "expected_doc_ids": [
+          "doc_07_dependencies"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies",
+          "doc_07_dependencies"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ09",
+        "language": "en",
+        "question": "How do dependencies with yield work in FastAPI for cleaning up resources like database sessions, and when does the code after yield execute?",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ10",
+        "language": "en",
+        "question": "How does OAuth2PasswordBearer work in FastAPI and what does the tokenUrl parameter specify?",
+        "expected_doc_ids": [
+          "doc_09_security_intro"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_09_security_intro",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ11",
+        "language": "en",
+        "question": "Which libraries does FastAPI recommend for JWT encoding/decoding and password hashing in the OAuth2 with JWT tutorial?",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ12",
+        "language": "en",
+        "question": "How do you create HTTP middleware in FastAPI and in what order do multiple middlewares execute?",
+        "expected_doc_ids": [
+          "doc_11_middleware"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_11_middleware",
+          "doc_01_first_steps"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ13",
+        "language": "en",
+        "question": "What defines a CORS Origin and how do you configure CORSMiddleware in FastAPI, including wildcard restrictions with allow_credentials?",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ14",
+        "language": "en",
+        "question": "How do you integrate SQL relational databases in FastAPI using SQLModel, create the engine, and manage sessions?",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ15",
+        "language": "en",
+        "question": "How do you structure bigger FastAPI applications across multiple files using APIRouter and app.include_router?",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ16",
+        "language": "en",
+        "question": "How do BackgroundTasks work in FastAPI and when should you use BackgroundTasks versus Celery?",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ17",
+        "language": "en",
+        "question": "How do you write automated tests for a FastAPI application using TestClient and pytest?",
+        "expected_doc_ids": [
+          "doc_16_testing"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_16_testing",
+          "doc_05_response_model",
+          "doc_16_testing"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ18",
+        "language": "en",
+        "question": "When should you declare a FastAPI path operation with async def versus regular def, and how does FastAPI run regular def functions?",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_17_async",
+          "doc_17_async",
+          "doc_07_dependencies",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ19",
+        "language": "en",
+        "question": "How do you create a WebSocket endpoint in FastAPI to accept connections and await/send messages?",
+        "expected_doc_ids": [
+          "doc_18_websockets"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets",
+          "doc_18_websockets"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ20",
+        "language": "en",
+        "question": "How do Lifespan events work using asynccontextmanager in FastAPI, and why are startup/shutdown events deprecated?",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ21",
+        "language": "ar",
+        "question": "ما هي مفاهيم النشر الأساسية في FastAPI مثل HTTPS وعدد العمليات (Workers) وإعادة التشغيل والذاكرة؟",
+        "expected_doc_ids": [
+          "doc_20_deployment_concepts"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts",
+          "doc_20_deployment_concepts",
+          "doc_17_async",
+          "doc_18_websockets"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ22",
+        "language": "ar",
+        "question": "كيف تعمل التبعيات مع yield في FastAPI لتنظيف الموارد ومعالجة الأخطاء باستخدام try و finally؟",
+        "expected_doc_ids": [
+          "doc_08_dependencies_yield"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield",
+          "doc_08_dependencies_yield"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ23",
+        "language": "ar",
+        "question": "كيف نعد CORS في FastAPI باستخدام CORSMiddleware وما هي القيود عند استخدام allow_credentials مع النجمة *؟",
+        "expected_doc_ids": [
+          "doc_12_cors"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors",
+          "doc_12_cors"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ24",
+        "language": "ar",
+        "question": "ما الفرق بين التزامن (Concurrency) والتوازي (Parallelism) وكيف يتعامل FastAPI مع async def مقابل def؟",
+        "expected_doc_ids": [
+          "doc_17_async"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async",
+          "doc_17_async"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ25",
+        "language": "ar",
+        "question": "كيف ننفذ المصادقة باستخدام OAuth2 ورموز JWT وتجزئة كلمات المرور في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_10_security_oauth2_jwt"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_10_security_oauth2_jwt",
+          "doc_09_security_intro"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ26",
+        "language": "ar",
+        "question": "كيف نقوم بترشيح البيانات الحساسة في الاستجابة باستخدام response_model في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_05_response_model"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model",
+          "doc_05_response_model"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ27",
+        "language": "ar",
+        "question": "كيف ننظم تطبيقات FastAPI الكبيرة عبر عدة ملفات باستخدام APIRouter؟",
+        "expected_doc_ids": [
+          "doc_14_bigger_applications"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications",
+          "doc_14_bigger_applications"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ28",
+        "language": "ar",
+        "question": "كيف نربط FastAPI بقواعد البيانات العلائقية SQL باستخدام SQLModel؟",
+        "expected_doc_ids": [
+          "doc_13_sql_databases"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases",
+          "doc_13_sql_databases"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ29",
+        "language": "ar",
+        "question": "كيف تعمل أحداث دورة الحياة Lifespan في FastAPI لتحميل نماذج التعلم الآلي عند بدء التشغيل وتنظيفها عند الإغلاق؟",
+        "expected_doc_ids": [
+          "doc_19_events_lifespan"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan",
+          "doc_19_events_lifespan"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      },
+      {
+        "id": "GQ30",
+        "language": "ar",
+        "question": "كيف نستخدم BackgroundTasks لتنفيذ مهام في الخلفية بعد إرجاع الاستجابة في FastAPI؟",
+        "expected_doc_ids": [
+          "doc_15_background_tasks"
+        ],
+        "retrieved_doc_ids_top5": [
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_15_background_tasks",
+          "doc_08_dependencies_yield"
+        ],
+        "hit_at_5": true,
+        "first_relevant_rank": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R01",
+    "language": "en",
+    "question": "How do you run a FastAPI app in development mode and where is the interactive Swagger UI documentation located?",
+    "ground_truth": "You run the development server with `fastapi dev main.py` (or `uv run fastapi dev`), which starts Uvicorn at http://127.0.0.1:8000, and the automatic interactive Swagger UI documentation is available at http://127.0.0.1:8000/docs."
+  },
+  {
+    "id": "R02",
+    "language": "en",
+    "question": "Why does route declaration order matter when you have both /users/me and /users/{user_id} in FastAPI?",
+    "ground_truth": "Because path operations are evaluated in order, you must declare fixed paths like /users/me before dynamic paths like /users/{user_id}; otherwise /users/{user_id} would match /users/me and treat 'me' as the user_id."
+  },
+  {
+    "id": "R03",
+    "language": "en",
+    "question": "How does FastAPI distinguish between required and optional query parameters?",
+    "ground_truth": "Function parameters that are not part of the path are automatically interpreted as query parameters. If you do not give a query parameter a default value, it is required; if you provide a default value (such as `None` or an integer), it becomes optional."
+  },
+  {
+    "id": "R04",
+    "language": "en",
+    "question": "What happens when you declare a Pydantic BaseModel parameter in a FastAPI path operation?",
+    "ground_truth": "FastAPI reads the request body as JSON, converts types if needed, validates the data (returning clear errors if invalid), injects the validated model instance into your parameter, and generates JSON Schema documentation in OpenAPI."
+  },
+  {
+    "id": "R05",
+    "language": "en",
+    "question": "How does response_model protect sensitive fields like a user's password in FastAPI?",
+    "ground_truth": "When you specify a separate output model in response_model (or return type annotation) that excludes sensitive fields like password, FastAPI filters and serializes the returned data to include only the fields declared in the output model."
+  },
+  {
+    "id": "R06",
+    "language": "en",
+    "question": "How do you raise an HTTP error with a custom header in FastAPI?",
+    "ground_truth": "You raise `HTTPException` from `fastapi` with `status_code`, `detail`, and a `headers` dictionary (e.g., `headers={'X-Error': 'There goes my error'}`), rather than returning the exception."
+  },
+  {
+    "id": "R07",
+    "language": "en",
+    "question": "What is Dependency Injection in FastAPI and how does Depends work?",
+    "ground_truth": "Dependency Injection lets path operation functions declare things they need (like shared parameters, database connections, or security checks) using `Depends(...)`. FastAPI automatically calls the dependency callable with the required parameters, gets its result, and injects that result into the path operation."
+  },
+  {
+    "id": "R08",
+    "language": "en",
+    "question": "When does the code after yield execute in a FastAPI dependency with yield?",
+    "ground_truth": "The code before and including `yield` runs before creating the response, and the yielded value is injected into the path operation. The exit code after `yield` executes after the response has been delivered (or on exit), typically inside a `finally` block to guarantee cleanup such as closing a database session."
+  },
+  {
+    "id": "R09",
+    "language": "en",
+    "question": "What does OAuth2PasswordBearer do when a client sends a request to a protected endpoint?",
+    "ground_truth": "OAuth2PasswordBearer looks for an `Authorization` header in the request, checks that its value starts with `Bearer ` followed by a token, and returns the token as a string; if the header is missing or invalid, it responds with a 401 Unauthorized error."
+  },
+  {
+    "id": "R10",
+    "language": "en",
+    "question": "Which libraries are used for JWT token handling and password hashing in FastAPI's official OAuth2 with JWT guide?",
+    "ground_truth": "FastAPI's official OAuth2 with JWT guide uses `PyJWT` (`import jwt`) for generating and verifying JWT tokens, and `pwdlib` (with Argon2) for hashing and verifying passwords."
+  },
+  {
+    "id": "R11",
+    "language": "en",
+    "question": "How does HTTP middleware work in FastAPI and what is the execution order when multiple middlewares are added?",
+    "ground_truth": "Middleware wraps every request before it reaches a path operation and every response before it is returned using `@app.middleware('http')` and `await call_next(request)`. When multiple middlewares are added, they execute in LIFO order for incoming requests (the last added middleware runs first on the request and last on the response)."
+  },
+  {
+    "id": "R12",
+    "language": "en",
+    "question": "What restriction applies when setting allow_credentials=True in FastAPI's CORSMiddleware?",
+    "ground_truth": "When `allow_credentials=True` is enabled, `allow_origins` cannot be set to `['*']`; you must explicitly specify the allowed origins (and likewise cannot use wildcards for certain headers/methods as restricted by browsers and Starlette's CORSMiddleware)."
+  },
+  {
+    "id": "R13",
+    "language": "en",
+    "question": "Why does FastAPI's SQLModel tutorial pass check_same_thread=False when creating a SQLite engine?",
+    "ground_truth": "By default SQLite only allows one thread to communicate with it, whereas in FastAPI more than one thread can interact with the database for the same request; setting `connect_args={'check_same_thread': False}` allows FastAPI to use the SQLite database across threads while using a separate session per request via a dependency."
+  },
+  {
+    "id": "R14",
+    "language": "en",
+    "question": "How do you organize a larger FastAPI application across multiple files?",
+    "ground_truth": "You split path operations into separate modules using `APIRouter` (with optional `prefix`, `tags`, `dependencies`, and `responses`), and then mount each router onto the main `FastAPI` application using `app.include_router(...)`."
+  },
+  {
+    "id": "R15",
+    "language": "en",
+    "question": "When should you use FastAPI BackgroundTasks versus a tool like Celery?",
+    "ground_truth": "Use `BackgroundTasks` for lightweight operations that need to run after returning a response and share the same process/memory (like sending email notifications or processing small data). Use a distributed task queue like Celery for heavy background computation that does not need to share memory and should run across multiple servers or processes."
+  },
+  {
+    "id": "R16",
+    "language": "en",
+    "question": "How do you test a FastAPI application with TestClient?",
+    "ground_truth": "You import `TestClient` from `fastapi.testclient`, pass your FastAPI `app` instance to `TestClient(app)`, write test functions prefixed with `test_` using normal `def` (not `async def`), call endpoints like `client.get('/')`, assert status codes and JSON responses, and run them with `pytest`."
+  },
+  {
+    "id": "R17",
+    "language": "en",
+    "question": "How does FastAPI execute a regular def path operation versus an async def path operation?",
+    "ground_truth": "FastAPI runs `async def` path operations directly on the main asyncio event loop, whereas regular `def` path operations are executed in an external threadpool and then awaited so they do not block the event loop."
+  },
+  {
+    "id": "R18",
+    "language": "en",
+    "question": "How do you implement startup and shutdown logic in FastAPI using Lifespan events?",
+    "ground_truth": "You define an async generator function decorated with `@asynccontextmanager` taking `app: FastAPI`, place startup code before `yield` and shutdown cleanup code after `yield`, and pass that function to `FastAPI(lifespan=lifespan)`."
+  },
+  {
+    "id": "R19",
+    "language": "ar",
+    "question": "كيف تعمل التبعيات باستخدام yield في FastAPI ومتى يتم تنفيذ الكود الموجود بعد yield؟",
+    "ground_truth": "في FastAPI، يتم تنفيذ الكود قبل عبارة yield (بما فيها yield) قبل إنشاء الاستجابة وتمرير القيمة إلى دالة المسار، بينما يتم تنفيذ الكود بعد yield بعد إرسال الاستجابة (عادة داخل كتلة finally) لتنظيف الموارد مثل إغلاق جلسة قاعدة البيانات."
+  },
+  {
+    "id": "R20",
+    "language": "ar",
+    "question": "ما هي أهم مفاهيم نشر تطبيقات FastAPI في بيئة الإنتاج مثل HTTPS والعمليات Workers وإعادة التشغيل؟",
+    "ground_truth": "تشمل مفاهيم النشر الأساسية في FastAPI استخدام HTTPS عبر TLS Termination Proxy (مثل Traefik أو Nginx)، تشغيل عدة عمليات Worker للاستفادة من أنوية المعالج المتعددة مع الانتباه لاستهلاك الذاكرة، إعداد التشغيل التلقائي عند الإقلاع (Startup)، وإعادة التشغيل التلقائي عند حدوث أعطال."
+  }
+]

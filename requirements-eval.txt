@@ -1,0 +1,6 @@
+-r requirements.txt
+ragas>=0.2.0
+datasets>=2.20.0
+langchain-google-genai>=2.0.0
+langchain-huggingface>=0.1.0
+pandas>=2.2.0

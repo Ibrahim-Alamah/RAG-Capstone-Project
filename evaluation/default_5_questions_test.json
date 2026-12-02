@@ -1,0 +1,167 @@
+[
+  {
+    "index": 1,
+    "language": "en",
+    "question": "How do dependencies with yield work in FastAPI for resource cleanup?",
+    "top_sources": [
+      {
+        "doc_id": "doc_08_dependencies_yield",
+        "title": "Dependencies with yield",
+        "section": "Dependencies with yield"
+      },
+      {
+        "doc_id": "doc_08_dependencies_yield",
+        "title": "Dependencies with yield",
+        "section": "Dependencies with yield > Sub-dependencies with `yield`"
+      },
+      {
+        "doc_id": "doc_08_dependencies_yield",
+        "title": "Dependencies with yield",
+        "section": "Dependencies with yield > Early exit and `scope`"
+      },
+      {
+        "doc_id": "doc_08_dependencies_yield",
+        "title": "Dependencies with yield",
+        "section": "Dependencies with yield > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks"
+      },
+      {
+        "doc_id": "doc_08_dependencies_yield",
+        "title": "Dependencies with yield",
+        "section": "Dependencies with yield > Sub-dependencies with `yield`"
+      }
+    ],
+    "answer": "FastAPI supports dependencies that perform extra steps after finishing by using `yield` instead of `return`, writing the extra steps (code) after the `yield` statement [Source 1]. \n\nKey behaviors regarding resource cleanup and execution include:\n* **Execution Order:** FastAPI ensures that the \"exit code\" (the code after `yield`) in each dependency is run in the correct order [Source 2]. This works for trees of sub-dependencies of any size and shape, as well as combinations of dependencies using both `yield` and `return` [Source 2, Source 5]. FastAPI achieves this internally using Python's Context Managers [Source 5].\n* **Timing:** Normally, the exit code of dependencies with `yield` is executed *after* the response is sent to the client [Source 3].\n* **Early Exit via Scope:** If the dependency is not needed after returning from the path operation function, you can use `Depends(scope=\"function\")` to instruct FastAPI to close the dependency after the path operation function returns, but *before* the response is sent [Source 3]."
+  },
+  {
+    "index": 2,
+    "language": "en",
+    "question": "What is the difference between async def and regular def path operations in FastAPI?",
+    "top_sources": [
+      {
+        "doc_id": "doc_17_async",
+        "title": "Concurrency and async / await",
+        "section": "This won't work, because get_burgers was defined with: async def > Very Technical Details > Path operation functions"
+      },
+      {
+        "doc_id": "doc_17_async",
+        "title": "Concurrency and async / await",
+        "section": "This won't work, because get_burgers was defined with: async def > Very Technical Details > Other utility functions"
+      },
+      {
+        "doc_id": "doc_17_async",
+        "title": "Concurrency and async / await",
+        "section": "Concurrency and async / await > In a hurry?"
+      },
+      {
+        "doc_id": "doc_17_async",
+        "title": "Concurrency and async / await",
+        "section": "This won't work, because get_burgers was defined with: async def > More technical details"
+      },
+      {
+        "doc_id": "doc_07_dependencies",
+        "title": "Dependencies - First Steps",
+        "section": "Dependencies > To `async` or not to `async`"
+      }
+    ],
+    "answer": "The differences between normal `def` and `async def` path operation functions in FastAPI are:\n\n* **Normal `def`:** When a path operation function is declared with normal `def`, it is run in an external threadpool and then awaited, rather than being called directly, to prevent blocking the server [Source 1]. \n* **`async def`:** When declared with `async def`, it is called directly [Source 1]. If your application does not have to communicate with anything else and wait for a response, you should use `async def` even if you do not need to use `await` inside [Source 3]. \n\nYou can freely mix `def` and `async def` in your path operation functions [Source 3]."
+  },
+  {
+    "index": 3,
+    "language": "en",
+    "question": "How do you configure CORSMiddleware and what is the restriction with allow_credentials?",
+    "top_sources": [
+      {
+        "doc_id": "doc_12_cors",
+        "title": "CORS (Cross-Origin Resource Sharing)",
+        "section": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`"
+      },
+      {
+        "doc_id": "doc_12_cors",
+        "title": "CORS (Cross-Origin Resource Sharing)",
+        "section": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`"
+      },
+      {
+        "doc_id": "doc_12_cors",
+        "title": "CORS (Cross-Origin Resource Sharing)",
+        "section": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`"
+      },
+      {
+        "doc_id": "doc_12_cors",
+        "title": "CORS (Cross-Origin Resource Sharing)",
+        "section": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`"
+      },
+      {
+        "doc_id": "doc_11_middleware",
+        "title": "Middleware",
+        "section": "Middleware > Create a middleware"
+      }
+    ],
+    "answer": "To configure `CORSMiddleware` in a FastAPI application:\n* Import `CORSMiddleware` [Source 1].\n* Create a list of allowed origins as strings [Source 1].\n* Add it as a middleware to your FastAPI application [Source 1].\n\nYou can also specify parameters such as:\n* `allow_origins`: A list of permitted origins (or `['*']` to allow any origin) [Source 3].\n* `allow_origin_regex`: A regex string to match permitted origins [Source 3].\n* `allow_methods`: A list of allowed HTTP methods (defaults to `['GET']`, or `['*']` for all standard methods) [Source 3].\n* `allow_headers`: A list of supported HTTP request headers (defaults to `[]`, or `['*']` for all headers) [Source 3].\n* `allow_credentials`: Indicates whether cookies should be supported for cross-origin requests (defaults to `False`) [Source 3, Source 4].\n* `expose_headers`: Indicates response headers that should be made accessible to the browser (defaults to `[]`) [Source 2].\n* `max_age`: Sets a maximum time in seconds for browsers to cache CORS responses (defaults to `600`) [Source 2].\n\n**Restriction with `allow_credentials`:**\nIf `allow_credentials` is set to `True`, none of `allow_origins`, `allow_methods`, and `allow_headers` can be set to `['*']`. All of them must be explicitly specified [Source 2]."
+  },
+  {
+    "index": 4,
+    "language": "ar",
+    "question": "كيف نستخدم OAuth2PasswordBearer ورموز JWT للمصادقة في FastAPI؟",
+    "top_sources": [
+      {
+        "doc_id": "doc_10_security_oauth2_jwt",
+        "title": "OAuth2 with Password (and hashing), Bearer with JWT tokens",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Advanced usage with `scopes`"
+      },
+      {
+        "doc_id": "doc_10_security_oauth2_jwt",
+        "title": "OAuth2 with Password (and hashing), Bearer with JWT tokens",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Recap"
+      },
+      {
+        "doc_id": "doc_09_security_intro",
+        "title": "Security - First Steps",
+        "section": "Security - First Steps > **FastAPI**'s `OAuth2PasswordBearer`"
+      },
+      {
+        "doc_id": "doc_10_security_oauth2_jwt",
+        "title": "OAuth2 with Password (and hashing), Bearer with JWT tokens",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Recap"
+      },
+      {
+        "doc_id": "doc_10_security_oauth2_jwt",
+        "title": "OAuth2 with Password (and hashing), Bearer with JWT tokens",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Update the `/token` *path operation* > Technical details about the JWT \"subject\" `sub`"
+      }
+    ],
+    "answer": "استناداً إلى الوثائق المقدمة، يوفر **FastAPI** فئة `OAuth2PasswordBearer` لتنفيذ ميزات الأمان باستخدام بروتوكول **OAuth2** مع تدفق **Password** (كلمة المرور) واستخدام رمز من نوع **Bearer** [Source 3].\n\nوعند إنشاء مثيل (instance) من الفئة `OAuth2PasswordBearer`، يتم تمرير معامل يُسمى `tokenUrl`. يحتوي هذا المعامل على الرابط (URL) الذي سيستخدمه العميل (مثل واجهة المستخدم الأمامية التي تعمل في متصفح المستخدم) لإرسال اسم المستخدم (`username`) وكلمة المرور (`password`) من أجل الحصول على الرمز (token) [Source 3].\n\nكما يتيح لك **FastAPI** استخدام حزم خارجية صُممت وصِيغت جيداً مثل `pwdlib` و `PyJWT` بشكل مباشر؛ إذ لا يتطلب إطار العمل أي آليات معقدة لتكامل هذه الحزم، مما يمنحك المرونة والصلابة والأمان لتطبيق معايير قياسية مثل OAuth2 ورموز JWT دون المساس بنموذج البيانات أو قاعدة البيانات [Source 2, Source 4]. \n\nولمنع حدوث تضارب في المعرفات (ID collisions) عند إنشاء رمز JWT، يجب أن يكون مفتاح الموضوع (`sub`) عبارة عن سلسلة نصية (string) ومُعرفاً فريداً عبر التطبيق بأكمله (مثل إضافة بادئة مثل `username:` لقيمة المفتاح) [Source 5]. بالإضافة إلى ذلك، يمكنك لاحقاً استخدام \"النطاقات\" (`scopes`) في دليل المستخدم المتقدم للحصول على نظام صلاحيات أكثر دقة وتحديد مجموعة محددة من الأذونات لرمز JWT [Source 1, Source 2]."
+  },
+  {
+    "index": 5,
+    "language": "ar",
+    "question": "كيف نختبر تطبيق FastAPI باستخدام TestClient و pytest؟",
+    "top_sources": [
+      {
+        "doc_id": "doc_16_testing",
+        "title": "Testing",
+        "section": "Testing > Using `TestClient`"
+      },
+      {
+        "doc_id": "doc_16_testing",
+        "title": "Testing",
+        "section": "Testing > Using `TestClient`"
+      },
+      {
+        "doc_id": "doc_01_first_steps",
+        "title": "First Steps",
+        "section": "First Steps > Deploy your app (optional)"
+      },
+      {
+        "doc_id": "doc_01_first_steps",
+        "title": "First Steps",
+        "section": "First Steps"
+      },
+      {
+        "doc_id": "doc_16_testing",
+        "title": "Testing",
+        "section": "Testing"
+      }
+    ],
+    "answer": "لاختبار تطبيق FastAPI باستخدام `TestClient` و `pytest`، يمكنك اتباع الخطوات التالية بناءً على الوثائق:\n\n1. أولاً، قم بتثبيت `httpx` وأضفه إلى مشروعك [Source 2]:\n   ```console\n   $ uv add httpx\n   ```\n\n2. قم استيراد `TestClient` (يمكنك استيراده مباشرة من `fastapi.testclient` أو من `starlette.testclient`) [Source 1, Source 2].\n\n3. أنشئ كائناً من `TestClient` عن طريق تمرير تطبيق **FastAPI** الخاص بك إليه [Source 2].\n\n4. اكتب دوال الاختبار بحيث تبدأ أسماؤها بـ `test_` (وهو المعيار المعتاد في `pytest`) [Source 2].\n\n5. لاحظ أن دالة الاختبار يجب أن تكون دالة عادية (`def` وليست `async def`)، وأن استدعاءات العميل (`TestClient`) تكون استدعاءات عادية وليست باستخدام `await` [Source 1, Source 2]. هذا يتيح لك استخدام `pytest` مباشرة دون تعقيدات [Source 1, Source 2].\n\n6. استخدم كائن `TestClient` بنفس الطريقة التي تستخدم بها `httpx` [Source 2].\n\n7. اكتب عبارات التحقق البسيطة `assert` باستخدام تعبيرات لغة بايثون القياسية حسب الحاجة [Source 2]."
+  }
+]

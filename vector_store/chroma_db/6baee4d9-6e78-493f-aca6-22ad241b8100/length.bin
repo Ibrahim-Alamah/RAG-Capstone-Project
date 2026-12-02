@@ -1,0 +1,7 @@
+Document: Deployments Concepts | Section: Deployments Concepts > Replication - Processes and Memory
+
+## Replication - Processes and Memory
+
+With a FastAPI application, using a server program like the `fastapi` command that runs Uvicorn, running it once in **one process** can serve multiple clients concurrently.
+
+But in many cases, you will want to run several worker processes at the same time.d a 
