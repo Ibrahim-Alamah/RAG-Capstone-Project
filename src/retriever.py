@@ -10,12 +10,15 @@ Combines:
 
 from __future__ import annotations
 
+import gc
 import json
+import os
 import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 import chromadb
+import torch
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
@@ -62,16 +65,31 @@ class HybridRetriever:
         embedding_model_name: str = EMBEDDING_MODEL_NAME,
         reranker_model_name: str = RERANKER_MODEL_NAME,
         load_reranker: bool = True,
+        low_memory: Optional[bool] = None,
     ) -> None:
         if not CHROMA_DIR.exists() or not BM25_CORPUS_PATH.exists():
             raise FileNotFoundError(
                 "Vector store or BM25 corpus not found. Run `python -m src.ingest` first."
             )
 
-        self.embedder = SentenceTransformer(embedding_model_name)
-        self.reranker = (
-            CrossEncoder(reranker_model_name) if load_reranker else None
+        self.embedding_model_name = embedding_model_name
+        self.reranker_model_name = reranker_model_name
+        self.load_reranker_enabled = load_reranker
+        self.low_memory = (
+            low_memory
+            if low_memory is not None
+            else (os.getenv("LOW_MEMORY_MODE", "0") == "1")
         )
+
+        if self.low_memory:
+            torch.set_num_threads(2)
+            self.embedder = None
+            self.reranker = None
+        else:
+            self.embedder = SentenceTransformer(embedding_model_name)
+            self.reranker = (
+                CrossEncoder(reranker_model_name) if load_reranker else None
+            )
 
         self.chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
         self.collection = self.chroma_client.get_collection(CHROMA_COLLECTION_NAME)
@@ -84,10 +102,32 @@ class HybridRetriever:
         tokenized_corpus = [tokenize(rec["text"]) for rec in corpus_records]
         self.bm25 = BM25Okapi(tokenized_corpus)
 
-    def _dense_search(self, query: str, top_k: int) -> List[tuple[str, int]]:
-        q_emb = self.embedder.encode(
+    def _encode_query(self, query: str) -> List[float]:
+        if self.low_memory:
+            embedder = SentenceTransformer(self.embedding_model_name, device="cpu")
+            emb = embedder.encode(
+                f"query: {query}", normalize_embeddings=True
+            ).tolist()
+            del embedder
+            gc.collect()
+            return emb
+        assert self.embedder is not None
+        return self.embedder.encode(
             f"query: {query}", normalize_embeddings=True
         ).tolist()
+
+    def _rerank_pairs(self, pairs: List[tuple[str, str]]) -> List[float]:
+        if self.low_memory:
+            reranker = CrossEncoder(self.reranker_model_name, device="cpu")
+            scores = [float(s) for s in reranker.predict(pairs)]
+            del reranker
+            gc.collect()
+            return scores
+        assert self.reranker is not None
+        return [float(s) for s in self.reranker.predict(pairs)]
+
+    def _dense_search(self, query: str, top_k: int) -> List[tuple[str, int]]:
+        q_emb = self._encode_query(query)
         results = self.collection.query(
             query_embeddings=[q_emb],
             n_results=min(top_k, len(self.corpus_list)),
@@ -162,10 +202,10 @@ class HybridRetriever:
             candidates.values(), key=lambda c: c.rrf_score, reverse=True
         )
 
-        if mode == "hybrid_rerank" and self.reranker is not None and ranked:
+        if mode == "hybrid_rerank" and self.load_reranker_enabled and ranked:
             rerank_pool = ranked[: max(top_k * 3, 15)]
             pairs = [(query, c.text) for c in rerank_pool]
-            scores = self.reranker.predict(pairs)
+            scores = self._rerank_pairs(pairs)
             for chunk, score in zip(rerank_pool, scores):
                 chunk.rerank_score = float(score)
             ranked = sorted(
