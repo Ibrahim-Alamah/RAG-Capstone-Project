@@ -480,15 +480,15 @@ demo = build_app()
 if __name__ == "__main__":
     # Ensure local Gradio self-check bypasses any system proxy on Windows
     os.environ["NO_PROXY"] = "localhost,127.0.0.1,0.0.0.0"
-    # Warm up vector store on startup if needed
-    get_retriever()
     default_host = (
         "0.0.0.0"
         if (os.getenv("SPACE_ID") or os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("PORT"))
         else "127.0.0.1"
     )
+    port = int(os.getenv("PORT", "7860"))
+    print(f"[App] Starting Gradio server on {default_host}:{port} (models will load on first query)")
     demo.launch(
         server_name=os.getenv("GRADIO_SERVER_NAME", default_host),
-        server_port=int(os.getenv("PORT", "7860")),
+        server_port=port,
         share=False,
     )
