@@ -22,7 +22,7 @@ license: mit
 | Deliverable | Link / Location |
 |---|---|
 | **GitHub Repository** | https://github.com/Ibrahim-Alamah/RAG-Capstone-Project |
-| **Live Demo (Railway / HF Spaces)** | _Add your deployed Railway public URL here once live_ |
+| **Live Demo (Railway)** | https://rag-capstone-project-production.up.railway.app |
 | **Domain Specification** | [`domain.md`](domain.md) |
 | **System Architecture** | [`architecture.md`](architecture.md) |
 | **One-Page ADR** | [`ADR.md`](ADR.md) |
