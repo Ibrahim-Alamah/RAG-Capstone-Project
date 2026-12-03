@@ -41,6 +41,47 @@ body.lang-ar .gradio-container {
     text-align: right !important;
 }
 
+/* Prevent unnecessary scrollbars caused by Amiri font line-height in Gradio blocks */
+.gradio-container .prose,
+.gradio-container .markdown,
+.gradio-container .md,
+.gradio-container .html-container,
+.gradio-container .form,
+.gradio-container .block,
+.gradio-container .wrap,
+.app-header,
+.login-card,
+.footer-bar {
+    overflow: visible !important;
+    max-height: none !important;
+}
+
+.gradio-container textarea,
+.gradio-container input {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    resize: none !important;
+}
+
+.gradio-container textarea::-webkit-scrollbar,
+.gradio-container input::-webkit-scrollbar,
+.gradio-container .prose::-webkit-scrollbar,
+.gradio-container .markdown::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+body.lang-ar .prose,
+body.lang-ar .markdown,
+body.lang-ar p,
+body.lang-ar h1,
+body.lang-ar h2,
+body.lang-ar h3,
+body.lang-ar label {
+    line-height: 1.75 !important;
+}
+
 body.lang-ar textarea,
 body.lang-ar input,
 body.lang-ar .prose,
