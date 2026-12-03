@@ -44,22 +44,22 @@ license: mit
 | **`hybrid_rerank` (Production)** | **1.0000 (30/30)** | **0.9833** | **20/20** | **10/10** |
 
 ### 2. RAGAS End-to-End Evaluation — 20 Questions
-Evaluated with **RAGAS** using `gemini-3.5-flash-lite` and `intfloat/multilingual-e5-small`:
+Evaluated with **RAGAS** using `gemini-3.5-flash-lite` (`AnswerRelevancy strictness=1`) and `intfloat/multilingual-e5-small`:
 
-| Metric | Score (0.0 – 1.0) |
-|---|---:|
-| **`Faithfulness`** | **0.9400** |
-| **`Answer Relevancy`** | **0.9687** |
-| **`Context Precision`** | **0.7841** |
-| **`Context Recall`** | **0.7000** |
+| Metric | Score (0.0 – 1.0) | Valid / Total |
+|---|---:|---:|
+| **`Faithfulness`** | **0.9425** | 19/20 |
+| **`Answer Relevancy`** | **0.9169** | 20/20 |
+| **`Context Precision`** | **0.7841** | 20/20 |
+| **`Context Recall`** | **0.6500** | 20/20 |
 
-### 3. Cost Projections Summary
-| Monthly Active Users | Monthly Queries | LLM API Cost | Compute & Infra | Total / Month | Cost / User |
+### 3. Cost Projections Summary (Railway + Gemini 3.5 Flash-Lite, Dec 2026)
+| Monthly Active Users | Monthly Queries | Gemini API Cost | Railway Infra Cost | Total / Month | Cost / User |
 |---|---:|---:|---:|---:|---:|
-| **1,000 Users** | 10,000 | $12.65 | $0.00 (HF Free CPU) | **$12.65** | $0.0127 |
-| **10,000 Users** | 100,000 | $126.50 | $21.90 (HF CPU Upgrade) | **$148.40** | $0.0148 |
-| **100,000 Users (Baseline)** | 1,000,000 | $1,265.00 | $182.60 (4× Nodes + Cache) | **$1,447.60** | $0.0145 |
-| **100,000 Users (30% Cache)** | 1,000,000 | $885.50 | $182.60 | **$1,068.10** | $0.0107 |
+| **1,000 Users (Hobby)** | 10,000 | $12.65 | $8.01 | **$20.66** | $0.0207 |
+| **10,000 Users (Pro)** | 100,000 | $126.50 | $40.40 | **$166.90** | $0.0167 |
+| **100,000 Users (Pro Baseline)** | 1,000,000 | $1,265.00 | $242.50 | **$1,507.50** | $0.0151 |
+| **100,000 Users (30% Redis Cache)** | 1,000,000 | $885.50 | $242.50 | **$1,128.00** | $0.0113 |
 
 ---
 
@@ -140,13 +140,10 @@ python app.py
 ```
 Open `http://127.0.0.1:7860` in your browser.
 
-### Demo & Test User Credentials
-| Account | Username | Password | Role |
-|---|---|---|---|
-| Public Demo | `demo` | `fastapi2026` | Reviewer |
-| Test User 1 | `tester1` | `testpass1` | Backend Engineer |
-| Test User 2 | `tester2` | `testpass2` | Student |
-| Test User 3 | `tester3` | `testpass3` | QA Reviewer |
+### Authentication & Test Accounts
+- Authentication uses salted **PBKDF2-HMAC-SHA256** (100,000 iterations) with pre-computed password hashes in `src/auth.py` (no plaintext passwords are stored in the repository).
+- Four accounts are provisioned (`demo`, `tester1`, `tester2`, `tester3`), and passwords can also be overridden at runtime via environment variables (`DEMO_PASSWORD`, `TESTER1_PASSWORD`, `TESTER2_PASSWORD`, `TESTER3_PASSWORD`).
+- Reviewer/tester credentials are shared privately outside the public repository.
 
 ---
 

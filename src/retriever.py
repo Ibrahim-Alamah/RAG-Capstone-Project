@@ -80,15 +80,22 @@ class HybridRetriever:
             if low_memory is not None
             else (os.getenv("LOW_MEMORY_MODE", "0") == "1")
         )
+        self.local_files_only = os.getenv("HF_HUB_OFFLINE", "0") == "1"
 
         if self.low_memory:
             torch.set_num_threads(2)
             self.embedder = None
             self.reranker = None
         else:
-            self.embedder = SentenceTransformer(embedding_model_name)
+            self.embedder = SentenceTransformer(
+                embedding_model_name, local_files_only=self.local_files_only
+            )
             self.reranker = (
-                CrossEncoder(reranker_model_name) if load_reranker else None
+                CrossEncoder(
+                    reranker_model_name, local_files_only=self.local_files_only
+                )
+                if load_reranker
+                else None
             )
 
         self.chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
@@ -104,7 +111,11 @@ class HybridRetriever:
 
     def _encode_query(self, query: str) -> List[float]:
         if self.low_memory:
-            embedder = SentenceTransformer(self.embedding_model_name, device="cpu")
+            embedder = SentenceTransformer(
+                self.embedding_model_name,
+                device="cpu",
+                local_files_only=self.local_files_only,
+            )
             emb = embedder.encode(
                 f"query: {query}", normalize_embeddings=True
             ).tolist()
@@ -118,7 +129,11 @@ class HybridRetriever:
 
     def _rerank_pairs(self, pairs: List[tuple[str, str]]) -> List[float]:
         if self.low_memory:
-            reranker = CrossEncoder(self.reranker_model_name, device="cpu")
+            reranker = CrossEncoder(
+                self.reranker_model_name,
+                device="cpu",
+                local_files_only=self.local_files_only,
+            )
             scores = [float(s) for s in reranker.predict(pairs)]
             del reranker
             gc.collect()

@@ -2,19 +2,26 @@
   "evaluation_framework": "RAGAS",
   "evaluator_llm": "gemini-3.5-flash-lite",
   "evaluator_embeddings": "intfloat/multilingual-e5-small",
+  "answer_relevancy_strictness": 1,
   "question_count": 20,
+  "na_counts": {
+    "faithfulness": 1,
+    "answer_relevancy": 0,
+    "context_precision": 0,
+    "context_recall": 0
+  },
   "aggregate_scores": {
-    "faithfulness": 0.94,
-    "answer_relevancy": 0.9687,
+    "faithfulness": 0.9425,
+    "answer_relevancy": 0.9169,
     "context_precision": 0.7841,
-    "context_recall": 0.7
+    "context_recall": 0.65
   },
   "per_question_results": [
     {
       "id": "R01",
       "language": "en",
       "question": "How do you run a FastAPI app in development mode and where is the interactive Swagger UI documentation located?",
-      "answer": "To run a FastAPI app in development mode, you can use the command:\n\n```console\n$ uv run fastapi dev\n```\n[Source 3, Source 4]\n\nThe automatic interactive API documentation (provided by Swagger UI) is located at `http://127.0.0.1:8000/docs` [Source 1, Source 5].",
+      "answer": "To run a FastAPI app in development mode, you can use the command `uv run fastapi dev` [Source 3, Source 4]. \n\nThe automatic, interactive API documentation (integrated with Swagger UI) is located at `http://127.0.0.1:8000/docs` [Source 1, Source 2, Source 5].",
       "ground_truth": "You run the development server with `fastapi dev main.py` (or `uv run fastapi dev`), which starts Uvicorn at http://127.0.0.1:8000, and the automatic interactive Swagger UI documentation is available at http://127.0.0.1:8000/docs.",
       "retrieved_doc_ids": [
         "doc_02_path_params",
@@ -24,7 +31,7 @@
         "doc_01_first_steps"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": 0.9784,
+      "answer_relevancy": 0.9726,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -32,7 +39,7 @@
       "id": "R02",
       "language": "en",
       "question": "Why does route declaration order matter when you have both /users/me and /users/{user_id} in FastAPI?",
-      "answer": "Route declaration order matters because path operations are evaluated in order [Source 1]. If you declare the path `/users/{user_id}` before `/users/me`, the path for `/users/{user_id}` will also match `/users/me`, incorrectly interpreting `\"me\"` as the value for the `user_id` parameter [Source 1]. Therefore, the path for `/users/me` must be declared before the one for `/users/{user_id}` [Source 1].",
+      "answer": "Route declaration order matters because path operations are evaluated in order [Source 1]. If you declare `/users/{user_id}` before `/users/me`, the path for `/users/{user_id}` will also match requests for `/users/me`. It will incorrectly interpret `\"me\"` as the value for the `user_id` parameter [Source 1]. Therefore, the path for `/users/me` must be declared first [Source 1].",
       "ground_truth": "Because path operations are evaluated in order, you must declare fixed paths like /users/me before dynamic paths like /users/{user_id}; otherwise /users/{user_id} would match /users/me and treat 'me' as the user_id.",
       "retrieved_doc_ids": [
         "doc_02_path_params",
@@ -42,7 +49,7 @@
         "doc_04_request_body"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "answer_relevancy": 0.9087,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -50,7 +57,7 @@
       "id": "R03",
       "language": "en",
       "question": "How does FastAPI distinguish between required and optional query parameters?",
-      "answer": "FastAPI distinguishes between required and optional query parameters based on their default values [Source 3]:\n\n* **Optional query parameters:** A query parameter is optional if it has a default value declared (such as setting its default to `None` or another value like `0` or `100`) [Source 1, Source 3, Source 5]. The `str | None` type annotation is not what FastAPI uses to determine if a value is optional; it knows it is optional specifically because of the `= None` (or other default) value [Source 2].\n* **Required query parameters:** A query parameter is required if you do not declare any default value for it [Source 3].",
+      "answer": "FastAPI distinguishes between required and optional query parameters based on their default values:\n\n* **Optional query parameters:** A parameter is considered optional if you declare a default value for it [Source 3]. To make a parameter optional without specifying a specific default value, you can set its default to `None` [Source 1, Source 3]. FastAPI determines that the value is not required because of this default value (such as `= None`), rather than the type annotation (such as `str | None`) [Source 2].\n* **Required query parameters:** A parameter is considered required when you do not declare any default value for it [Source 3].",
       "ground_truth": "Function parameters that are not part of the path are automatically interpreted as query parameters. If you do not give a query parameter a default value, it is required; if you provide a default value (such as `None` or an integer), it becomes optional.",
       "retrieved_doc_ids": [
         "doc_03_query_params",
@@ -68,7 +75,7 @@
       "id": "R04",
       "language": "en",
       "question": "What happens when you declare a Pydantic BaseModel parameter in a FastAPI path operation?",
-      "answer": "When you declare a function parameter as a Pydantic model in a FastAPI path operation, FastAPI recognizes that the parameter should be taken from the request body [Source 3, Source 4].",
+      "answer": "When you declare a function parameter to be of the type of a Pydantic model in a FastAPI path operation, FastAPI will recognize that the parameter should be taken from the **request body** [Source 3, Source 4].",
       "ground_truth": "FastAPI reads the request body as JSON, converts types if needed, validates the data (returning clear errors if invalid), injects the validated model instance into your parameter, and generates JSON Schema documentation in OpenAPI.",
       "retrieved_doc_ids": [
         "doc_05_response_model",
@@ -78,7 +85,7 @@
         "doc_05_response_model"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": 0.9634,
+      "answer_relevancy": 0.9017,
       "context_precision": 0.0,
       "context_recall": 0.0
     },
@@ -86,7 +93,7 @@
       "id": "R05",
       "language": "en",
       "question": "How does response_model protect sensitive fields like a user's password in FastAPI?",
-      "answer": "FastAPI protects sensitive fields (such as a user's password) by using the `response_model` parameter declared in the *path operation* decorator [Source 2, Source 3]. \n\nWhen you declare a `response_model` (such as an output model that does not include the password), FastAPI will take care of filtering out all the data that is not declared in that output model using Pydantic [Source 2]. This ensures that even if your path operation function returns data containing sensitive fields (like a plaintext password), the final response will only include the fields declared in the response model [Source 2, Source 5].",
+      "answer": "To protect sensitive fields like a user's password, you can declare an output model (such as `UserOut`) that does not include the password field [Source 2]. By setting this output model as the `response_model` in your path operation decorator, FastAPI will automatically filter out all data that is not declared in that output model using Pydantic [Source 2, Source 3]. Even if your path operation function returns the original input user containing the password, FastAPI ensures the response only includes the fields defined in the response model [Source 2, Source 5].",
       "ground_truth": "When you specify a separate output model in response_model (or return type annotation) that excludes sensitive fields like password, FastAPI filters and serializes the returned data to include only the fields declared in the output model.",
       "retrieved_doc_ids": [
         "doc_05_response_model",
@@ -96,7 +103,7 @@
         "doc_05_response_model"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": 0.9823,
+      "answer_relevancy": 0.9783,
       "context_precision": 0.5889,
       "context_recall": 1.0
     },
@@ -104,7 +111,7 @@
       "id": "R06",
       "language": "en",
       "question": "How do you raise an HTTP error with a custom header in FastAPI?",
-      "answer": "Based on the provided documentation, the context states that you can add custom headers to HTTP errors in advanced scenarios (for example, for some types of security) [Source 5], but it does not provide the specific code or instructions on how to raise an HTTP error with a custom header. Therefore, the available documentation does not cover the complete implementation steps for this.",
+      "answer": "Based on the provided documentation, there is no information explaining how to raise an HTTP error with a custom header in FastAPI. The available documentation only covers raising `HTTPException` with JSON-able data for the `detail` field [Source 4], handling exceptions globally with custom exception handlers [Source 1], overriding default exception handlers [Source 5], and using `WebSocketException` for WebSockets [Source 3].",
       "ground_truth": "You raise `HTTPException` from `fastapi` with `status_code`, `detail`, and a `headers` dictionary (e.g., `headers={'X-Error': 'There goes my error'}`), rather than returning the exception.",
       "retrieved_doc_ids": [
         "doc_06_handling_errors",
@@ -113,8 +120,8 @@
         "doc_06_handling_errors",
         "doc_06_handling_errors"
       ],
-      "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "faithfulness": 0.8,
+      "answer_relevancy": 1.0,
       "context_precision": 0.0,
       "context_recall": 0.0
     },
@@ -122,7 +129,7 @@
       "id": "R07",
       "language": "en",
       "question": "What is Dependency Injection in FastAPI and how does Depends work?",
-      "answer": "**Dependency Injection** in FastAPI means that your code (specifically, path operation functions) can declare things it requires to work and use, known as \"dependencies\", and FastAPI takes care of providing or \"injecting\" those dependencies [Source 1]. This is useful for shared logic, sharing database connections, enforcing security and authentication, and minimizing code repetition [Source 1]. Other common terms for this concept include resources, providers, services, injectables, and components [Source 2].\n\n**How `Depends` works:**\n* You use `Depends` with a parameter in your path operation function, similarly to how you use `Body` or `Query` [Source 3].\n* `Depends` receives a single parameter, which must be something like a function [Source 3].\n* You pass the dependency function to `Depends()` without calling it directly (meaning you do not add parentheses at the end) [Source 3].\n* The dependency function can take parameters in the same way that path operation functions do [Source 3].\n* When a new request arrives, FastAPI takes care of executing the dependency before the path operation function and injecting the results [Source 2, Source 3].\n* `Depends` can also receive a `scope` parameter (such as `scope=\"function\"`) to control when the dependency is closed [Source 5].",
+      "answer": "**Dependency Injection** in FastAPI means that your code (specifically, your path operation functions) can declare things it requires to work—called \"dependencies\"—and FastAPI takes care of doing whatever is necessary to provide (\"inject\") those dependencies [Source 1, Source 2]. This is useful for shared logic, sharing database connections, and enforcing security, authentication, and role requirements while minimizing code repetition [Source 1]. \n\nHow `Depends` works:\n* You use `Depends` with a parameter in your path operation function, the same way you use parameters like `Body` or `Query` [Source 3].\n* You pass a single parameter to `Depends()`, which is typically something like a function [Source 3].\n* You **do not call** the dependency function directly (do not add parentheses at the end); you just pass it directly to `Depends()` [Source 3].\n* The dependency function itself takes parameters in the same way that path operation functions do [Source 3].\n* When a new request arrives, FastAPI takes care of executing the dependency and injecting the results before calling your path operation function [Source 2, Source 3].",
       "ground_truth": "Dependency Injection lets path operation functions declare things they need (like shared parameters, database connections, or security checks) using `Depends(...)`. FastAPI automatically calls the dependency callable with the required parameters, gets its result, and injects that result into the path operation.",
       "retrieved_doc_ids": [
         "doc_07_dependencies",
@@ -131,8 +138,8 @@
         "doc_08_dependencies_yield",
         "doc_08_dependencies_yield"
       ],
-      "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "faithfulness": 0.9,
+      "answer_relevancy": 0.9906,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -149,8 +156,8 @@
         "doc_08_dependencies_yield",
         "doc_08_dependencies_yield"
       ],
-      "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.9182,
       "context_precision": 1.0,
       "context_recall": 0.5
     },
@@ -158,7 +165,7 @@
       "id": "R09",
       "language": "en",
       "question": "What does OAuth2PasswordBearer do when a client sends a request to a protected endpoint?",
-      "answer": "Based on the provided documentation, the available sources do not contain information explaining what `OAuth2PasswordBearer` does when a client sends a request to a protected endpoint.",
+      "answer": "Based on the provided documentation, the available context does not contain information about what `OAuth2PasswordBearer` does when a client sends a request to a protected endpoint. The documentation only explains that `OAuth2PasswordBearer` takes a `tokenUrl` parameter representing the URL the client uses to send the `username` and `password` to get a token [Source 1, Source 2], and that it is an instance of `OAuth2PasswordBearer` which acts as a \"callable\" [Source 4].",
       "ground_truth": "OAuth2PasswordBearer looks for an `Authorization` header in the request, checks that its value starts with `Bearer ` followed by a token, and returns the token as a string; if the header is missing or invalid, it responds with a 401 Unauthorized error.",
       "retrieved_doc_ids": [
         "doc_09_security_intro",
@@ -167,8 +174,8 @@
         "doc_09_security_intro",
         "doc_10_security_oauth2_jwt"
       ],
-      "faithfulness": 0.0,
-      "answer_relevancy": null,
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.0,
       "context_precision": 0.0,
       "context_recall": 0.0
     },
@@ -176,7 +183,7 @@
       "id": "R10",
       "language": "en",
       "question": "Which libraries are used for JWT token handling and password hashing in FastAPI's official OAuth2 with JWT guide?",
-      "answer": "Based on the provided documentation, the libraries used are:\n\n* **`PyJWT`**: Used to generate and verify JWT tokens in Python [Source 4, Source 5].\n* **`pwdlib`**: Used for password hashing and verification [Source 2, Source 5]. (Additionally, `passlib` is recommended for working with outdated legacy hashes, and the `cryptography` library dependency `pyjwt[crypto]` is noted for digital signature algorithms like RSA or ECDSA [Source 2, Source 4]).",
+      "answer": "Based on the provided documentation, the libraries used for password hashing and JWT token handling are:\n\n* **Password hashing:** `pwdlib` (and optionally `passlib` for working with legacy or outdated hashes) [Source 2].\n* **JWT token handling:** `PyJWT` [Source 4].",
       "ground_truth": "FastAPI's official OAuth2 with JWT guide uses `PyJWT` (`import jwt`) for generating and verifying JWT tokens, and `pwdlib` (with Argon2) for hashing and verifying passwords.",
       "retrieved_doc_ids": [
         "doc_10_security_oauth2_jwt",
@@ -186,7 +193,7 @@
         "doc_10_security_oauth2_jwt"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "answer_relevancy": 0.9508,
       "context_precision": 0.7,
       "context_recall": 1.0
     },
@@ -194,7 +201,7 @@
       "id": "R11",
       "language": "en",
       "question": "How does HTTP middleware work in FastAPI and what is the execution order when multiple middlewares are added?",
-      "answer": "A middleware is a function that interacts with every request before it is processed by any specific path operation, and with every response before it is returned [Source 2]. Specifically:\n* It takes each incoming request, can perform actions or run needed code on it, and then passes it to the rest of the application to be processed [Source 2].\n* It takes the generated response, can perform actions or run needed code on it, and then returns it [Source 2].\n\nIf you have dependencies with `yield`, their exit code will run *after* the middleware [Source 2].\n\nWhen multiple middlewares are added using either the `@app.middleware()` decorator or the `app.add_middleware()` method, each new middleware wraps the application to form a stack [Source 1]. The last middleware added becomes the outermost, and the first added is the innermost [Source 1]. \n\nFor example, given the following code [Source 1]:\n```python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\nThe execution order is [Source 1]:\n* **Request path**: The outermost middleware runs first (`MiddlewareB` → `MiddlewareA` → route) [Source 1].\n* **Response path**: The outermost middleware runs last (`route` → `MiddlewareA` → `MiddlewareB`) [Source 1].",
+      "answer": "### How HTTP Middleware Works in FastAPI\n\nA \"middleware\" is a function that works with every request before it is processed by any specific path operation, and with every response before returning it [Source 2]. Specifically:\n* It takes each request coming into the application, allowing it to modify the request or run any needed code [Source 2].\n* It passes the request to be processed by the rest of the application (via a path operation) [Source 2].\n* It takes the response generated by the application, allowing it to modify the response or run any needed code [Source 2].\n* Finally, it returns the response [Source 2].\n\nIf you have dependencies with `yield`, their exit code will run *after* the middleware [Source 2].\n\n---\n\n### Execution Order with Multiple Middlewares\n\nWhen you add multiple middlewares using either the `@app.middleware()` decorator or the `app.add_middleware()` method, each new middleware wraps the application to form a stack [Source 1]. \n\n* The last middleware added becomes the **outermost**, while the first middleware added is the **innermost** [Source 1].\n* On the **request path**, the *outermost* middleware runs first [Source 1].\n* On the **response path**, the *outermost* middleware runs last [Source 1].\n\nFor example, given the following configuration [Source 1]:\n```python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\nThe resulting execution order is [Source 1]:\n* **Request**: `MiddlewareB` → `MiddlewareA` → `route`\n* **Response**: `route` → `MiddlewareA` → `MiddlewareB`",
       "ground_truth": "Middleware wraps every request before it reaches a path operation and every response before it is returned using `@app.middleware('http')` and `await call_next(request)`. When multiple middlewares are added, they execute in LIFO order for incoming requests (the last added middleware runs first on the request and last on the response).",
       "retrieved_doc_ids": [
         "doc_11_middleware",
@@ -204,7 +211,7 @@
         "doc_11_middleware"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "answer_relevancy": 0.9919,
       "context_precision": 1.0,
       "context_recall": 0.5
     },
@@ -240,7 +247,7 @@
         "doc_02_path_params"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": 0.9745,
+      "answer_relevancy": 0.9723,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -248,7 +255,7 @@
       "id": "R14",
       "language": "en",
       "question": "How do you organize a larger FastAPI application across multiple files?",
-      "answer": "To organize a larger FastAPI application across multiple files, you can use `APIRouter` to create submodules (such as `users` and `items`) and then add them to the main `FastAPI` application using `app.include_router()` [Source 1]. \n\nKey organizational practices include:\n* **Submodules and Routers:** You can define `APIRouter` instances in separate files (e.g., `app/routers/users.py` and `app/routers/items.py`) and include them in the main application [Source 1].\n* **Nesting Routers:** You can include an `APIRouter` inside another `APIRouter` using `router.include_router(other_router)` [Source 3]. This can be done before or after including the router in the main FastAPI app [Source 3].\n* **Customizing Parameters on Inclusion:** When including a router, you can pass custom parameters like `prefix`, `tags`, `responses`, and `dependencies` to `app.include_router()` without modifying the original `APIRouter`, allowing the same router to be reused across different projects or with different configurations [Source 5].\n* **Entrypoint Configuration:** You can configure the application entrypoint in your `pyproject.toml` file so that tools like the `fastapi` command, the VS Code Extension, or FastAPI Cloud can locate your app [Source 2]:\n  ```toml\n  [tool.fastapi]\n  entrypoint = \"app.main:app\"\n  ```",
+      "answer": "To organize a larger FastAPI application across multiple files, you can use `APIRouter` to create submodules (such as for `users` and `items`) and then include them in the main `FastAPI` application using `app.include_router()` [Source 1]. \n\nKey practices and features for organizing multiple files include:\n* **Including Routers:** Use `app.include_router()` to add each `APIRouter` to the main `FastAPI` application, which includes all of its routes [Source 1]. You can also include an `APIRouter` inside another `APIRouter` using `router.include_router(other_router)` [Source 3].\n* **Live Integration:** FastAPI keeps original routers and their path operations active, combining prefixes, dependencies, tags, responses, and other metadata for routing and OpenAPI generation without \"mounting\" or isolating them [Source 3, Source 4].\n* **Customization on Inclusion:** You can pass parameters like custom `prefix`, `tags`, `responses`, and `dependencies` directly into `app.include_router()` without modifying the original `APIRouter`, allowing you to share the same router file across different projects with different configurations [Source 5].\n* **Entrypoint Configuration:** If your FastAPI `app` object lives in `app/main.py`, you can configure the entrypoint in your `pyproject.toml` file so that tools and commands know where to find your app [Source 2]:\n  ```toml\n  [tool.fastapi]\n  entrypoint = \"app.main:app\"\n  ```",
       "ground_truth": "You split path operations into separate modules using `APIRouter` (with optional `prefix`, `tags`, `dependencies`, and `responses`), and then mount each router onto the main `FastAPI` application using `app.include_router(...)`.",
       "retrieved_doc_ids": [
         "doc_14_bigger_applications",
@@ -258,7 +265,7 @@
         "doc_14_bigger_applications"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "answer_relevancy": 0.9992,
       "context_precision": 0.8042,
       "context_recall": 1.0
     },
@@ -266,7 +273,7 @@
       "id": "R15",
       "language": "en",
       "question": "When should you use FastAPI BackgroundTasks versus a tool like Celery?",
-      "answer": "You should use `BackgroundTasks` if you need to access variables and objects from the same FastAPI app, or if you need to perform small background tasks (such as sending an email notification) [Source 1]. \n\nYou should use bigger tools like Celery if you need to perform heavy background computation and do not necessarily need it to run by the same process (for example, if you do not need to share memory or variables). While tools like Celery require more complex configurations and a message/job queue manager (like RabbitMQ or Redis), they allow you to run background tasks across multiple processes and multiple servers [Source 1].",
+      "answer": "You should use `BackgroundTasks` if you need to access variables and objects from the same FastAPI app, or if you need to perform small background tasks (such as sending an email notification) [Source 1]. \n\nYou should use bigger tools like Celery if you need to perform heavy background computation and do not necessarily need it to run by the same process (for example, if you do not need to share memory or variables) [Source 1]. Celery requires more complex configurations and a message/job queue manager (like RabbitMQ or Redis), but it allows you to run background tasks across multiple processes and multiple servers [Source 1].",
       "ground_truth": "Use `BackgroundTasks` for lightweight operations that need to run after returning a response and share the same process/memory (like sending email notifications or processing small data). Use a distributed task queue like Celery for heavy background computation that does not need to share memory and should run across multiple servers or processes.",
       "retrieved_doc_ids": [
         "doc_15_background_tasks",
@@ -275,8 +282,8 @@
         "doc_15_background_tasks",
         "doc_05_response_model"
       ],
-      "faithfulness": 1.0,
-      "answer_relevancy": 0.9987,
+      "faithfulness": 0.8889,
+      "answer_relevancy": 0.9889,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -284,7 +291,7 @@
       "id": "R16",
       "language": "en",
       "question": "How do you test a FastAPI application with TestClient?",
-      "answer": "To test a FastAPI application using `TestClient`:\n\n1. First, install `httpx` (for example, by running `$ uv add httpx`) [Source 2].\n2. Import `TestClient` (you can import it from `fastapi.testclient` or `starlette.testclient`) [Source 1, Source 2].\n3. Create a `TestClient` by passing your FastAPI application to it [Source 2].\n4. Write test functions with names starting with `test_` (the standard `pytest` convention) [Source 2]. The testing functions should be normal `def` functions, not `async def` [Source 2].\n5. Use the `TestClient` object the same way you would use `httpx`, making normal calls without using `await` [Source 2].\n6. Write simple `assert` statements with standard Python expressions to check your results [Source 2]. \n7. Run your tests using `pytest` directly [Source 1, Source 2, Source 5].",
+      "answer": "To test a FastAPI application with `TestClient`, follow these steps:\n\n1. First, install `httpx` (for example, by adding it to your project using `uv add httpx`) [Source 2].\n2. Import `TestClient` (you can import it from `fastapi.testclient` or `starlette.testclient`) [Source 1, Source 2].\n3. Create a `TestClient` by passing your FastAPI application to it [Source 2].\n4. Create test functions with a name that starts with `test_` (a standard `pytest` convention) [Source 2]. Note that these testing functions should be normal `def` functions, not `async def` [Source 2].\n5. Use the `TestClient` object the same way as you do with `HTTPX`, making normal calls without using `await` [Source 2].\n6. Write simple `assert` statements with standard Python expressions to check your results [Source 2].",
       "ground_truth": "You import `TestClient` from `fastapi.testclient`, pass your FastAPI `app` instance to `TestClient(app)`, write test functions prefixed with `test_` using normal `def` (not `async def`), call endpoints like `client.get('/')`, assert status codes and JSON responses, and run them with `pytest`.",
       "retrieved_doc_ids": [
         "doc_16_testing",
@@ -294,7 +301,7 @@
         "doc_16_testing"
       ],
       "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "answer_relevancy": 0.9995,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -302,7 +309,7 @@
       "id": "R17",
       "language": "en",
       "question": "How does FastAPI execute a regular def path operation versus an async def path operation?",
-      "answer": "Based on the provided documentation, FastAPI executes path operation functions differently depending on how they are defined:\n\n* **Normal `def`:** When a path operation function is declared with normal `def`, FastAPI runs it in an external threadpool that is then awaited, rather than calling it directly to prevent blocking the server [Source 1]. \n* **`async def`:** Path operation functions defined with `async def` are called directly [Source 1].",
+      "answer": "Based on the provided documentation, FastAPI executes path operation functions differently depending on how they are defined:\n\n* **Normal `def`:** When a path operation function is declared with normal `def` instead of `async def`, FastAPI runs it in an external threadpool that is then awaited, rather than calling it directly to prevent blocking the server [Source 1].\n* **`async def`:** Path operation functions defined with `async def` are called directly [Source 1].",
       "ground_truth": "FastAPI runs `async def` path operations directly on the main asyncio event loop, whereas regular `def` path operations are executed in an external threadpool and then awaited so they do not block the event loop.",
       "retrieved_doc_ids": [
         "doc_17_async",
@@ -311,7 +318,7 @@
         "doc_17_async",
         "doc_07_dependencies"
       ],
-      "faithfulness": 0.8,
+      "faithfulness": 1.0,
       "answer_relevancy": 0.9839,
       "context_precision": 1.0,
       "context_recall": 1.0
@@ -320,7 +327,7 @@
       "id": "R18",
       "language": "en",
       "question": "How do you implement startup and shutdown logic in FastAPI using Lifespan events?",
-      "answer": "To implement startup and shutdown logic using lifespan events in FastAPI:\n\n1. Define an async function (for example, `lifespan()`) using a \"context manager\" with a `yield` statement [Source 2].\n2. Place the startup logic (such as loading resources) **before** the `yield`. This code will execute once before the application starts taking requests [Source 2, Source 4].\n3. Place the shutdown logic (such as releasing resources) **right after** the `yield`. This code will execute after the application finishes handling requests, right before the shutdown [Source 2, Source 4].\n4. Pass this async context manager to the `lifespan` parameter of the `FastAPI` app [Source 2, Source 5].",
+      "answer": "To implement startup and shutdown logic in FastAPI using lifespan events, you can use the `lifespan` parameter of the `FastAPI` app along with an async context manager [Source 2, Source 5]. \n\nThe implementation details are as follows:\n* Create an async function (e.g., `lifespan()`) using `yield` [Source 2].\n* Place the startup logic (such as loading a model or acquiring resources) **before** the `yield`. This code executes once before the application starts taking requests [Source 2, Source 4].\n* Place the shutdown logic (such as unloading a model or releasing resources like memory or a GPU) **right after** the `yield`. This code executes after the application finishes handling requests, right before the shutdown [Source 2].\n* Pass this async context manager to the `lifespan` parameter of the `FastAPI` app [Source 5].\n\nIf you provide the `lifespan` parameter, alternative `startup` and `shutdown` event handlers will no longer be called [Source 1].",
       "ground_truth": "You define an async generator function decorated with `@asynccontextmanager` taking `app: FastAPI`, place startup code before `yield` and shutdown cleanup code after `yield`, and pass that function to `FastAPI(lifespan=lifespan)`.",
       "retrieved_doc_ids": [
         "doc_19_events_lifespan",
@@ -329,16 +336,16 @@
         "doc_19_events_lifespan",
         "doc_19_events_lifespan"
       ],
-      "faithfulness": 1.0,
-      "answer_relevancy": 0.997,
+      "faithfulness": 0.875,
+      "answer_relevancy": 0.9978,
       "context_precision": 0.5889,
-      "context_recall": 1.0
+      "context_recall": 0.0
     },
     {
       "id": "R19",
       "language": "ar",
       "question": "كيف تعمل التبعيات باستخدام yield في FastAPI ومتى يتم تنفيذ الكود الموجود بعد yield؟",
-      "answer": "استناداً إلى الوثائق الرسمية لـ FastAPI، تعمل التبعيات التي تستخدم `yield` بالطريقة التالية:\n\n* تدعم FastAPI التبعيات التي تقوم بخواتم أو خطوات إضافية بعد الانتهاء، ويتم ذلك عبر استخدام `yield` بدلاً من `return` وكتابة الخطوات أو الكود الإضافي بعده [Source 2].\n* يمكن استخدام أي دالة صالحة للاستخدام مع `@contextlib.contextmanager` أو `@contextlib.asynccontextmanager` كاعتمادية (dependency) في FastAPI، حيث تستخدم FastAPI هذين المزينين داخلياً [Source 2].\n* يتم تنفيذ الكود الذي يسبق عبارة `yield` (وضمنها) قبل إنشاء الاستجابة، بينما تُحقن القيمة التي يتم عمل `yield` لها في *path operations* والتبعيات الأخرى [Source 3].\n* بشكل عام، يتم تنفيذ كود الخروج (exit code) للتبعيات التي تستخدم `yield` **بعد إرسال الاستجابة** إلى العميل [Source 1]. \n* ومع ذلك، إذا كنت تعلم أنك لن تحتاج إلى استخدام الاعتمادية بعد العودة من دالة *path operation function*، يمكنك استخدام `Depends(scope=\"function\")` لإخبار FastAPI بإغلاق الاعتمادية بعد عودة دالة *path operation function* ولكن **قبل** إرسال الاستجابة [Source 1].\n* بالنسبة للتبعيات الفرعية (sub-dependencies)، تضمن FastAPI تشغيل \"كود الخروج\" في كل اعتمادية تستخدم `yield` بالترتيب الصحيح [Source 4].",
+      "answer": "تدعم FastAPI التبعيات التي تقوم بخخطوات إضافية بعد الانتهاء [Source 2]. لإنشاء هذه التبعيات، يتم استخدام `yield` بدلاً من `return`، وكتابة الخطوات أو الكود الإضافي بعد ذلك [Source 2] (مع التأكد من استخدام `yield` مرة واحدة فقط لكل تبعية) [Source 2]. أي دالة صالحة للاستخدام مع `@contextlib.contextmanager` أو `@contextlib.asynccontextmanager` تعتبر صالحة للاستخدام ك تبعية في FastAPI، حيث تستخدم FastAPI هذين المزينين (decorators) داخلياً [Source 2].\n\n**متى يتم تنفيذ الكود الموجود بعد `yield`؟**\n* في الظروف العادية، يتم تنفيذ كود الخروج (الذي يأتي بعد `yield`) للتبعيات **بعد إرسال الاستجابة** إلى العميل [Source 1]، مثل كود إغلاق جلسة قاعدة البيانات بعد الانتهاء [Source 3].\n* يمكن استخدام دالة `Depends(scope=\"function\")` لتحديد أن FastAPI يجب عليه إغلاق التبعية بعد عودة دالة عملية المسار (*path operation function*) ولكن **قبل** إرسال الاستجابة، وذلك إذا لم تكن هناك حاجة لاستخدام التبعية بعد العودة من دالة عملية المسار [Source 1].",
       "ground_truth": "في FastAPI، يتم تنفيذ الكود قبل عبارة yield (بما فيها yield) قبل إنشاء الاستجابة وتمرير القيمة إلى دالة المسار، بينما يتم تنفيذ الكود بعد yield بعد إرسال الاستجابة (عادة داخل كتلة finally) لتنظيف الموارد مثل إغلاق جلسة قاعدة البيانات.",
       "retrieved_doc_ids": [
         "doc_08_dependencies_yield",
@@ -347,8 +354,8 @@
         "doc_08_dependencies_yield",
         "doc_19_events_lifespan"
       ],
-      "faithfulness": 1.0,
-      "answer_relevancy": null,
+      "faithfulness": null,
+      "answer_relevancy": 0.972,
       "context_precision": 1.0,
       "context_recall": 0.0
     },
@@ -356,7 +363,7 @@
       "id": "R20",
       "language": "ar",
       "question": "ما هي أهم مفاهيم نشر تطبيقات FastAPI في بيئة الإنتاج مثل HTTPS والعمليات Workers وإعادة التشغيل؟",
-      "answer": "بناءً على وثائق FastAPI الرسمية، تشمل المفاهيم الهامة عند نشر تطبيق ويب API (مثل تطبيقات FastAPI) ما يلي:\n\n* الأمان - HTTPS (Security - HTTPS) [Source 1].\n* التشغيل عند بدء التشغيل (Running on startup) [Source 1].\n* عمليات إعادة التشغيل (Restarts) [Source 1]، حيث يتم التعامل مع الأخطاء الصغيرة تلقائياً بحيث تحتوي FastAPI الخطأ في الطلب الفردي الذي تسبب فيه، مما يعطي العميل خطأ `500 Internal Server Error` لذلك الطلب فقط بينما يستمر التطبيق في العمل للطلبات القادمة بدلاً من التعطل الكامل [Source 5].\n* النسخ المتماثل (Replication)، وهو عدد العمليات (Processes) قيد التشغيل [Source 1]؛ حيث يمكن تشغيل التطبيق في عملية واحدة لخدمة عدة عملاء بالتزامن باستخدام برنامج خادم مثل أمر `fastapi` الذي يشغل Uvicorn، وفي حالات عديدة قد ترغب في تشغيل عدة عمليات عمال (worker processes) في نفس الوقت [Source 2].\n* الذاكرة (Memory) [Source 1].\n* الخطوات السابقة قبل بدء التشغيل (Previous steps before starting) [Source 1].\n\nالهدف النهائي من مراعاة هذه المفاهيم هو خدمة عملاء الـ API بطريقة آمنة، تجنب الانقطاعات، واستخدام موارد الحوسبة (مثل الخوادم البعيدة أو الأجهزة الافتراضية) بأكبر قدر ممكن من الكفاءة [Source 1].",
+      "answer": "استناداً إلى وثائق FastAPI الرسمية، تتضمن مفاهيم نشر تطبيقات الـ FastAPI (أو أي واجهة برمجة تطبيقات ويب بشكل عام) مجموعة من العناصر الهامة التي تساعد في إيجاد الطريقة الأنسب لنشر التطبيق، وهي كالتالي:\n\n* الأمان - HTTPS (Security - HTTPS) [Source 1].\n* التشغيل عند بدء التشغيل (Running on startup) [Source 1].\n* عمليات إعادة التشغيل (Restarts) [Source 1]، حيث يتم التعامل تلقائياً مع الأخطاء الصغيرة في الكود، إذ يقوم FastAPI بحصر الخطأ في الطلب الفردي الذي أدى إلى حدوثه بحيث يتلقى العميل خطأ من نوع `500 Internal Server Error` لهذا الطلب فقط، بينما يستمر التطبيق في العمل للطلبات اللاحقة بدلاً من تعطل التطبيق بالكامل [Source 5].\n* النسخ المتماثل (Replication) وهو عدد العمليات (Processes) قيد التشغيل [Source 1]. على سبيل المثال، باستخدام برنامج خادم مثل أمر `fastapi` الذي يقوم بتشغيل Uvicorn، يمكن لتشغيل التطبيق مرة واحدة في **عملية واحدة (one process)** أن يخدم عدة عملاء بشكل متزامن (concurrently)، ولكن في حالات عديدة قد ترغب في تشغيل عدة عمليات عاملة (worker processes) في نفس الوقت [Source 2].\n* الذاكرة (Memory) [Source 1].\n* الخطوات السابقة قبل البدء (Previous steps before starting) [Source 1].\n\nالهدف النهائي من الاهتمام بهذه المفاهيم هو خدمة عملاء الـ API بطريقة **آمنة**، وتجنب التعطل أو الاضطرابات (avoid disruptions)، واستخدام الموارد الحسابية (مثل الخوادم البعيدة أو الأجهزة الافتراضية) بأكبر قدر ممكن من الكفاءة [Source 1].",
       "ground_truth": "تشمل مفاهيم النشر الأساسية في FastAPI استخدام HTTPS عبر TLS Termination Proxy (مثل Traefik أو Nginx)، تشغيل عدة عمليات Worker للاستفادة من أنوية المعالج المتعددة مع الانتباه لاستهلاك الذاكرة، إعداد التشغيل التلقائي عند الإقلاع (Startup)، وإعادة التشغيل التلقائي عند حدوث أعطال.",
       "retrieved_doc_ids": [
         "doc_20_deployment_concepts",
@@ -365,8 +372,8 @@
         "doc_20_deployment_concepts",
         "doc_20_deployment_concepts"
       ],
-      "faithfulness": 1.0,
-      "answer_relevancy": 0.9317,
+      "faithfulness": 0.9444,
+      "answer_relevancy": 0.9335,
       "context_precision": 1.0,
       "context_recall": 0.0
     }

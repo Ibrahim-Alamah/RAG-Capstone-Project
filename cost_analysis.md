@@ -1,107 +1,128 @@
-# Cost Analysis — FastAPI Bilingual RAG System
+# Cost Analysis — FastAPI Bilingual RAG System (Railway + Gemini 3.5 Flash-Lite)
 
-This document provides a transparent, unit-economics cost analysis for operating and scaling the **FastAPI Bilingual RAG System** across **1,000**, **10,000**, and **100,000 Monthly Active Users (MAU)**.
+This document provides a reproducible, unit-economics cost analysis for operating and scaling the **FastAPI Bilingual RAG System** on **Railway** with **Google Gemini 3.5 Flash-Lite** across **1,000**, **10,000**, and **100,000 Monthly Active Users (MAU)**.
 
 ---
 
-## 1. Pricing Basis & Explicit Assumptions
+## 1. Verified Official Pricing & Reference Date
+**Pricing Verification Date:** December 2026  
+**Sources:**
+- **Google Gemini API Pricing:** Google AI Studio / Vertex AI official documentation (`https://ai.google.dev/pricing`)
+- **Railway Official Pricing:** Railway pricing documentation (`https://railway.com/pricing`)
 
-### Verified Unit Pricing
-| Component | Provider / Model | Verified Unit Price |
-|---|---|---|
-| **LLM Generation (Input)** | Google Gemini 2.5 Flash API | **$0.30 / 1M input tokens** |
-| **LLM Generation (Output)** | Google Gemini 2.5 Flash API | **$2.50 / 1M output tokens** |
-| **Dense Embeddings** | `intfloat/multilingual-e5-small` (self-hosted) | **$0.00 / token** (runs locally on app compute) |
-| **Cross-Encoder Reranker** | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (self-hosted) | **$0.00 / query** (runs locally on app compute) |
-| **Vector Store (Small–Medium)** | ChromaDB PersistentClient (embedded) | **$0.00 / month** (on local disk) |
-| **Hosting — Entry Tier** | Hugging Face Spaces — CPU Basic (2 vCPU, 16 GB RAM) | **$0.00 / month** (Free tier) |
-| **Hosting — Production CPU** | Hugging Face Spaces — CPU Upgrade (8 vCPU, 32 GB RAM) | **$0.03 / hour** (`$21.90 / month` for 730 hrs) |
+| Component | Provider / Model (Actual Production Stack) | Verified Official Rate | Billing Type |
+|---|---|---|---|
+| **LLM Generation — Input** | Google `gemini-3.5-flash-lite` | **$0.30 / 1M input tokens** | Metered API |
+| **LLM Generation — Output** | Google `gemini-3.5-flash-lite` | **$2.50 / 1M output tokens** | Metered API |
+| **Dense Embeddings** | `intfloat/multilingual-e5-small` (self-hosted in Docker) | **$0.00 / token** | Included in Railway compute |
+| **Cross-Encoder Reranker** | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (self-hosted in Docker) | **$0.00 / query** | Included in Railway compute |
+| **Vector Database** | ChromaDB PersistentClient (embedded / Railway service) | **$0.00 license** | Included in Railway compute/storage |
+| **Railway — Hobby Plan** | Base subscription (includes `$5.00` monthly usage credit) | **$5.00 / month** | Base + metered overage |
+| **Railway — Pro Plan** | Base subscription (includes `$20.00` monthly usage credit) | **$20.00 / month** | Base + metered overage |
+| **Railway — Compute CPU** | Metered active vCPU usage | **$20.00 / vCPU / month** | Metered per-second |
+| **Railway — Compute RAM** | Metered active memory usage | **$10.00 / GB / month** | Metered per-second |
+| **Railway — Volume Storage** | Persistent disk storage | **$0.15 / GB / month** | Metered |
+| **Railway — Network Egress** | Outbound internet bandwidth | **$0.05 / GB** | Metered |
 
-### Usage & Token Assumptions
-- **Queries per MAU:** `10 queries / user / month` (typical developer documentation assistant usage).
+---
+
+## 2. Explicit Usage & Token Assumptions (Estimated)
+All numbers below distinguish **verified unit rates** (table above) from **estimated workload assumptions**:
+- **Queries per MAU:** `10 queries / user / month` (standard developer documentation assistant engagement).
 - **Input Tokens per Query:** `1,300 tokens`
-  - System instruction + bilingual grounding rules + user question: `~200 tokens`
-  - Top-5 retrieved chunks (`~900 chars` / `~220 tokens` each): `~1,100 tokens`
-- **Output Tokens per Query:** `350 tokens` (concise, source-cited technical explanation).
-- **LLM API Cost per Query:**
+  - System grounding prompt + bilingual rules + user question: `~200 tokens`
+  - Top-5 retrieved chunks (`~603.5 chars` avg from `ingestion_stats.json` up to `900 chars` max → `~220 tokens × 5`): `~1,100 tokens`
+- **Output Tokens per Query:** `350 tokens` (concise technical explanation with `[Source N]` citations).
+- **Average Network Egress per Query:** `~20 KB` (Gradio JSON payload + rendered Markdown sources).
+- **Unit LLM Cost per Query:**
   - Input: `(1,300 / 1,000,000) × $0.30 = $0.000390`
   - Output: `(350 / 1,000,000) × $2.50 = $0.000875`
   - **Total LLM Cost per Query:** **`$0.001265`**
+- **Embedding & Reranker External API Cost:** **`$0.000000 / query`** (both models are pre-cached in Docker and run locally on Railway CPU).
 
 ---
 
-## 2. Monthly Cost Breakdown Across Three Scenarios
+## 3. Monthly Cost Breakdown Across Three Scenarios
 
 ### Scenario A: 1,000 Monthly Active Users (10,000 queries / month)
-- **Traffic Profile:** ~333 queries/day (~0.23 queries/minute average).
-- **Token Volume:**
-  - Input: `10,000 × 1,300 = 13,000,000` tokens (13M) → `13 × $0.30 = $3.90`
-  - Output: `10,000 × 350 = 3,500,000` tokens (3.5M) → `3.5 × $2.50 = $8.75`
-- **Infrastructure:** Single Hugging Face Space on **CPU Basic (Free)** with embedded ChromaDB and local E5 + Cross-Encoder models.
+- **Traffic:** ~333 queries/day (~0.23 queries/minute average).
+- **Railway Deployment Profile:** **Hobby Plan** (`$5/mo` includes `$5` credit), single container with `LOW_MEMORY_MODE=1` and embedded ChromaDB inside the Docker image.
+  - Avg active CPU: `0.15 vCPU` → `0.15 × $20.00 = $3.00`
+  - Avg active RAM: `0.50 GB` → `0.50 × $10.00 = $5.00`
+  - Network Egress: `10,000 × 20 KB ≈ 0.20 GB` → `0.20 × $0.05 = $0.01`
+  - Railway metered total = `$8.01` (`$5.00` included credit + `$3.01` overage = **`$8.01`**).
 
 | Cost Category | Calculation | Monthly Cost (USD) |
 |---|---|---:|
-| Gemini API — Input Tokens | `13M × $0.30` | $3.90 |
-| Gemini API — Output Tokens | `3.5M × $2.50` | $8.75 |
-| Embeddings & Reranker API | Self-hosted in-process | $0.00 |
-| Vector Database (ChromaDB) | Embedded on local disk | $0.00 |
-| Application Hosting | HF Spaces CPU Basic (2 vCPU / 16 GB) | $0.00 |
-| **Total Monthly Cost** | | **$12.65** |
-| **Cost per User / Month** | `$12.65 / 1,000` | **$0.0127** |
+| Gemini `3.5-flash-lite` — Input | `13,000,000 tokens × ($0.30 / 1M)` | $3.90 |
+| Gemini `3.5-flash-lite` — Output | `3,500,000 tokens × ($2.50 / 1M)` | $8.75 |
+| Embeddings & Reranker API | Self-hosted in Docker | $0.00 |
+| Railway Compute (CPU + RAM) | `(0.15 × $20) + (0.50 × $10)` | $8.00 |
+| Railway Network Egress | `0.20 GB × $0.05` | $0.01 |
+| **Estimated Total Monthly Cost** | `$12.65 + $8.01` | **$20.66** |
+| **Estimated Cost per User / Month** | `$20.66 / 1,000` | **$0.0207** |
+| **Estimated Cost per Query (All-In)** | `$20.66 / 10,000` | **$0.00207** |
 
 ---
 
 ### Scenario B: 10,000 Monthly Active Users (100,000 queries / month)
-- **Traffic Profile:** ~3,333 queries/day (~2.3 queries/minute average; ~15–20 QPM peak).
-- **Token Volume:**
-  - Input: `100,000 × 1,300 = 130,000,000` tokens (130M) → `130 × $0.30 = $39.00`
-  - Output: `100,000 × 350 = 35,000,000` tokens (35M) → `35 × $2.50 = $87.50`
-- **Infrastructure:** Upgrade to **HF Spaces CPU Upgrade (8 vCPU, 32 GB RAM)** (`$0.03/hr × 730 hrs = $21.90/mo`) to handle concurrent Cross-Encoder reranking without queueing latency.
+- **Traffic:** ~3,333 queries/day (~2.3 queries/minute average; ~15–20 QPM peak).
+- **Railway Deployment Profile:** **Pro Plan** (`$20/mo` includes `$20` credit), single larger container with `LOW_MEMORY_MODE=0` (keeping `multilingual-e5-small` and `mmarco-mMiniLMv2` warm in RAM for low latency) + 2 GB persistent Volume.
+  - Avg active CPU: `1.00 vCPU` → `1.00 × $20.00 = $20.00`
+  - Active RAM (models warm): `2.00 GB` → `2.00 × $10.00 = $20.00`
+  - Volume Storage: `2.00 GB` → `2.00 × $0.15 = $0.30`
+  - Network Egress: `100,000 × 20 KB ≈ 2.00 GB` → `2.00 × $0.05 = $0.10`
+  - Railway metered total = `$40.40` (`$20.00` included credit + `$20.40` overage = **`$40.40`**).
 
 | Cost Category | Calculation | Monthly Cost (USD) |
 |---|---|---:|
-| Gemini API — Input Tokens | `130M × $0.30` | $39.00 |
-| Gemini API — Output Tokens | `35M × $2.50` | $87.50 |
-| Embeddings & Reranker API | Self-hosted on 8 vCPU | $0.00 |
-| Vector Database (ChromaDB) | Embedded persistent volume | $0.00 |
-| Application Hosting | HF Spaces CPU Upgrade (`$0.03/hr × 730h`) | $21.90 |
-| **Total Monthly Cost** | | **$148.40** |
-| **Cost per User / Month** | `$148.40 / 10,000` | **$0.0148** |
+| Gemini `3.5-flash-lite` — Input | `130,000,000 tokens × ($0.30 / 1M)` | $39.00 |
+| Gemini `3.5-flash-lite` — Output | `35,000,000 tokens × ($2.50 / 1M)` | $87.50 |
+| Embeddings & Reranker API | Self-hosted warm in RAM | $0.00 |
+| Railway Compute (CPU + RAM) | `(1.00 × $20) + (2.00 × $10)` | $40.00 |
+| Railway Volume + Egress | `(2 GB × $0.15) + (2 GB × $0.05)` | $0.40 |
+| **Estimated Total Monthly Cost** | `$126.50 + $40.40` | **$166.90** |
+| **Estimated Cost per User / Month** | `$166.90 / 10,000` | **$0.0167** |
+| **Estimated Cost per Query (All-In)** | `$166.90 / 100,000` | **$0.00167** |
 
 ---
 
 ### Scenario C: 100,000 Monthly Active Users (1,000,000 queries / month)
-- **Traffic Profile:** ~33,333 queries/day (~23.1 queries/minute average; ~100+ QPM peak).
-- **Token Volume:**
-  - Input: `1,000,000 × 1,300 = 1,300,000,000` tokens (1,300M) → `1,300 × $0.30 = $390.00`
-  - Output: `1,000,000 × 350 = 350,000,000` tokens (350M) → `350 × $2.50 = $875.00`
-- **Infrastructure:** Horizontally scaled stateless app replicas (**4× 8-vCPU / 32 GB nodes** = `$87.60/mo`) backed by a shared managed Vector DB + Redis semantic cache + observability (`$95.00/mo`).
+- **Traffic:** ~33,333 queries/day (~23.1 queries/minute average; ~100+ QPM peak).
+- **Railway Deployment Profile:** **Pro Plan** with **4 horizontal app replicas** (`1.5 vCPU` + `2.0 GB RAM` each, `LOW_MEMORY_MODE=0`) + **dedicated Railway Vector DB & Redis Cache services** (`1.0 vCPU` + `2.0 GB RAM` + `10 GB` Volume).
+  - App Replicas CPU: `4 × 1.5 vCPU = 6.0 vCPU × $20.00 = $120.00`
+  - App Replicas RAM: `4 × 2.0 GB = 8.0 GB × $10.00 = $80.00`
+  - Shared Vector DB + Redis Compute & Storage: `(1.0 × $20.00) + (2.0 × $10.00) + (10 × $0.15) = $41.50`
+  - Network Egress: `1,000,000 × 20 KB ≈ 20.0 GB × $0.05 = $1.00`
+  - Railway metered total = **`$242.50`** (exceeds `$20` included credit).
 
 | Cost Category | Calculation | Monthly Cost (USD) |
 |---|---|---:|
-| Gemini API — Input Tokens | `1,300M × $0.30` | $390.00 |
-| Gemini API — Output Tokens | `350M × $2.50` | $875.00 |
+| Gemini `3.5-flash-lite` — Input | `1,300,000,000 tokens × ($0.30 / 1M)` | $390.00 |
+| Gemini `3.5-flash-lite` — Output | `350,000,000 tokens × ($2.50 / 1M)` | $875.00 |
 | Embeddings & Reranker API | Self-hosted across 4 replicas | $0.00 |
-| Shared Vector DB + Redis Cache + Logs | Managed infrastructure tier | $95.00 |
-| Application Hosting | `4 × $21.90` (32 vCPU total) | $87.60 |
-| **Total Monthly Cost (Unoptimized)** | | **$1,447.60** |
-| **Cost per User / Month** | `$1,447.60 / 100,000` | **$0.0145** |
+| Railway App Replicas (4×) | `(6.0 vCPU × $20) + (8.0 GB × $10)` | $200.00 |
+| Railway Vector DB + Redis + Volume | `$20.00 + $20.00 + $1.50` | $41.50 |
+| Railway Network Egress | `20.0 GB × $0.05` | $1.00 |
+| **Estimated Total (Baseline)** | `$1,265.00 + $242.50` | **$1,507.50** |
+| **Estimated Cost per User / Month** | `$1,507.50 / 100,000` | **$0.0151** |
+| **Estimated Cost per Query (All-In)** | `$1,507.50 / 1,000,000` | **$0.00151** |
 
 ---
 
-## 3. Summary Comparison Table
+## 4. Summary Comparison Table
 
-| Scenario | Monthly Queries | LLM API Cost | Compute & Infra | Total / Month | Cost / User |
-|---|---:|---:|---:|---:|---:|
-| **1,000 Users** | 10,000 | $12.65 | $0.00 | **$12.65** | $0.0127 |
-| **10,000 Users** | 100,000 | $126.50 | $21.90 | **$148.40** | $0.0148 |
-| **100,000 Users (Baseline)** | 1,000,000 | $1,265.00 | $182.60 | **$1,447.60** | $0.0145 |
-| **100,000 Users (With 30% Cache)** | 1,000,000 | $885.50 | $182.60 | **$1,068.10** | $0.0107 |
+| Scenario | Monthly Queries | Gemini API Cost | Railway Infra Cost | Total / Month | Cost / User | Cost / Query |
+|---|---:|---:|---:|---:|---:|---:|
+| **1,000 Users (Hobby)** | 10,000 | $12.65 | $8.01 | **$20.66** | $0.0207 | $0.00207 |
+| **10,000 Users (Pro)** | 100,000 | $126.50 | $40.40 | **$166.90** | $0.0167 | $0.00167 |
+| **100,000 Users (Pro Baseline)** | 1,000,000 | $1,265.00 | $242.50 | **$1,507.50** | $0.0151 | $0.00151 |
+| **100,000 Users (With 30% Redis Cache)** | 1,000,000 | $885.50 | $242.50 | **$1,128.00** | $0.0113 | $0.00113 |
 
 ---
 
-## 4. Key Cost Drivers & Optimization Levers
-1. **Output Tokens Dominate LLM Spend (~69% of API cost):** Because Gemini Flash output tokens (`$2.50/1M`) cost ~8.3× more than input tokens (`$0.30/1M`), keeping answers concise and structured directly protects margins.
-2. **Self-Hosted Embeddings & Reranking Save Thousands at Scale:** Running `multilingual-e5-small` and `mmarco-mMiniLMv2` locally eliminates per-call embedding and commercial reranker API fees (e.g., Cohere Rerank at `$2.00 / 1,000 searches` would add `$2,000/month` at 1M queries).
-3. **Semantic Caching (Redis):** Because technical documentation queries repeat frequently (e.g., CORS, JWT, `Depends`), a conservative 30% semantic cache hit rate reduces Scenario C monthly spend from **$1,447.60** to **$1,068.10** (`-26.2%`).
-4. **Prompt / Context Compression:** Tightening `top_k` from 5 to 3 on high-confidence reranker hits (`score > 5.0`) trims input tokens by ~35% without hurting faithfulness.
+## 5. Key Cost Drivers & Optimization Levers
+1. **LLM Output Tokens Drive ~69% of API Spend:** At `$2.50/1M` output vs `$0.30/1M` input, keeping answers concise via `max_output_tokens=1024` and grounded prompts directly controls unit cost.
+2. **Self-Hosted Embeddings & Reranking Save $2,000+/mo at 100K MAU:** Running `multilingual-e5-small` and `mmarco-mMiniLMv2` on Railway CPU avoids commercial reranker APIs (e.g., `$2.00 / 1,000 searches = $2,000/mo` at 1M queries).
+3. **Redis Semantic Caching (-25.2% Total Cost at 100K MAU):** Technical documentation queries repeat heavily (CORS, JWT, `Depends`, `TestClient`). A conservative 30% cache hit rate reduces Scenario C total spend from **`$1,507.50`** to **`$1,128.00/month`**.
+4. **Actual Free-Tier Development Cost:** During capstone development and evaluation, actual spend was **$0.00** using Google AI Studio's Free Tier and Railway's Trial/Hobby credit.

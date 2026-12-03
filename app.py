@@ -10,7 +10,10 @@ Features:
 
 from __future__ import annotations
 
+import html
 import os
+import re
+import threading
 from functools import lru_cache
 from typing import Any, List, Tuple
 
@@ -147,6 +150,20 @@ body.lang-en pre {
     padding: 0.75rem;
 }
 
+.source-snippet {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-size: 0.92rem;
+    line-height: 1.55 !important;
+    padding: 0.55rem 0.85rem;
+    margin-top: 0.35rem;
+    border-left: 3px solid #3b82f6;
+    background: rgba(148, 163, 184, 0.12);
+    border-radius: 6px;
+}
+
 .footer-bar {
     text-align: center !important;
     opacity: 0.8;
@@ -180,11 +197,19 @@ def lang_code_from_label(label: str) -> str:
     return "ar" if label in ("العربية", "ar") else "en"
 
 
+_RETRIEVER_LOCK = threading.Lock()
+
+
 @lru_cache(maxsize=1)
-def get_retriever() -> HybridRetriever:
+def _init_retriever() -> HybridRetriever:
     if not CHROMA_DIR.exists() or not BM25_CORPUS_PATH.exists():
-        run_ingestion(reset=True)
+        run_ingestion(reset=False)
     return HybridRetriever(load_reranker=True)
+
+
+def get_retriever() -> HybridRetriever:
+    with _RETRIEVER_LOCK:
+        return _init_retriever()
 
 
 def get_generator() -> GeminiGenerator:
@@ -204,15 +229,23 @@ def render_user_badge(user: dict | None, lang: str) -> str:
     return t["logged_in_as"].format(name=name)
 
 
+def _clean_snippet(raw_text: str, max_len: int = 320) -> str:
+    """Clean markdown artifacts and truncate cleanly at a word boundary without broken syntax."""
+    text = re.sub(r"\s+", " ", raw_text).strip()
+    text = text.replace("`", "").replace("**", "").replace("__", "")
+    if len(text) > max_len:
+        cut = text[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        text = f"{cut}..."
+    return html.escape(text)
+
+
 def format_sources_markdown(chunks, lang: str) -> str:
     t = TRANSLATIONS[lang]
     if not chunks:
         return t["no_results_msg"]
     cards = []
     for idx, ch in enumerate(chunks, start=1):
-        snippet = ch.text.replace("\n", " ").strip()
-        if len(snippet) > 320:
-            snippet = snippet[:320].rstrip() + "..."
+        snippet = _clean_snippet(ch.text, max_len=320)
         clean_section = ch.section_heading.replace("`", "")
         rerank_str = f"{ch.rerank_score:.4f}" if ch.rerank_score is not None else "N/A"
         cards.append(

@@ -199,11 +199,12 @@ def main() -> None:
                 raise RuntimeError(f"Failed to download {raw_url}: HTTP {resp.status}")
             content_bytes = resp.read()
 
-        text = content_bytes.decode("utf-8")
+        text = content_bytes.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
         out_path = raw_dir / doc["filename"]
-        out_path.write_text(text, encoding="utf-8")
+        with out_path.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
 
-        sha256 = hashlib.sha256(content_bytes).hexdigest()
+        sha256 = hashlib.sha256(text.encode("utf-8")).hexdigest()
         words = len(text.split())
         total_words += words
         total_bytes += len(content_bytes)

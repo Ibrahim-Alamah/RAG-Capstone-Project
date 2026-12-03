@@ -16,8 +16,7 @@ TRANSLATIONS = {
         ),
         "login_heading": "تسجيل الدخول إلى النظام",
         "login_hint": (
-            "للتجربة العامة يمكنك استخدام الحساب التجريبي: اسم المستخدم `demo` وكلمة المرور `fastapi2026` "
-            "(أو حسابات الاختبار `tester1` / `testpass1`)."
+            "يرجى تسجيل الدخول باستخدام بيانات الحساب المخصصة لك للوصول إلى نظام الاسترجاع والتوليد."
         ),
         "username_label": "اسم المستخدم",
         "username_placeholder": "أدخل اسم المستخدم (مثلاً: demo)",
@@ -61,7 +60,7 @@ TRANSLATIONS = {
             "**[Source {idx}] {title}** — `{section}`  \n"
             "الرابط الرسمي: [{url}]({url})  \n"
             "درجة إعادة الترتيب: `{rerank}` | درجة RRF: `{rrf}`  \n"
-            "> {snippet}"
+            "<div dir=\"ltr\" class=\"source-snippet\">{snippet}</div>"
         ),
     },
     "en": {
@@ -74,8 +73,7 @@ TRANSLATIONS = {
         ),
         "login_heading": "Sign In to the System",
         "login_hint": (
-            "For public evaluation, use demo credentials: username `demo` and password `fastapi2026` "
-            "(or test accounts `tester1` / `testpass1`)."
+            "Please sign in using your assigned reviewer or test account credentials to access the RAG workspace."
         ),
         "username_label": "Username",
         "username_placeholder": "Enter username (e.g., demo)",
@@ -119,7 +117,7 @@ TRANSLATIONS = {
             "**[Source {idx}] {title}** — `{section}`  \n"
             "Official Link: [{url}]({url})  \n"
             "Rerank Score: `{rerank}` | RRF Score: `{rrf}`  \n"
-            "> {snippet}"
+            "<div dir=\"ltr\" class=\"source-snippet\">{snippet}</div>"
         ),
     },
 }
